@@ -1,6 +1,6 @@
-# 本教程使用Ubuntu24.04.03 LTS
+# 本教程使用Ubuntu26.04 LTS
 
-系统镜像文件请前往resources页面下载: [resources](../resources.md)
+系统镜像文件可前往清华镜像源页面下载: [ubuntu](https://mirrors.tuna.tsinghua.edu.cn/ubuntu-releases/)
 
 然后选择你的软件 => [VMWare](#vmware) [VirtualBox](#virtualbox)
 
@@ -18,9 +18,11 @@
    ![Pasted image 20251209230920](https://img.makis-life.cn//images/20251210071449586.png?x-oss-process=style/yasuo)
 6. 网络改为桥接模式
 
+> 这一步为了让虚拟机有独立ip,后续需要通过ip进行通信。注意校园网似乎不支持桥接模式，可以让电脑连接手机热点
+
 <div id="network"></div>
 
-   ![Pasted image 20251209231010](https://img.makis-life.cn//images/20251210071449587.png?x-oss-process=style/yasuo)
+![Pasted image 20251209231010](https://img.makis-life.cn//images/20251210071449587.png?x-oss-process=style/yasuo)
 
 7. 点击关闭，然后完成
 
@@ -29,6 +31,8 @@
 > 请选择:
 > [安装Ubuntu桌面版](<#Ubuntu Desktop>)
 > [安装Ubuntu服务器版(无图形界面)](<#Ubuntu Server>)
+> 
+> 其实即使安装桌面版，我们后续也只是用终端，和服务器版没区别。不过桌面版看起来没那么“高深”
 
 ## VirtualBox
 
@@ -46,7 +50,7 @@
    ![](https://img.makis-life.cn/images/20251110181431334.png?x-oss-process=style/yasuo)
    > [!info]
    > 该模式下虚拟机拥有独立的IP,只有这样，主机以及各虚拟机之间才能通过ip地址进行通信。
-   > **校园网没有DHCP**,建议使用自己的路由器或手机热点。
+   > **注意校园网似乎不支持桥接模式**,如果发现桥接模式无法上网，可以使用手机热点或者路由器。
 
 点击确定。
 启动虚拟机。
@@ -69,16 +73,15 @@
 2. 建议选英文
    ![](https://img.makis-life.cn/images/20251110181431336.png?x-oss-process=style/yasuo)
 
-> 强烈建议在使用Linux系统时默认使用英文作为首选语言，中文输入法可通过安装fcitx5或者ibus解决。
+> 强烈建议在使用 Linux 系统时默认使用英文作为首选语言，中文输入法可通过安装 fcitx5 或者 ibus 解决。
 
 3. 一直下一步就可以了
 
-> 如果你是真机安装，那么还是请注意每一步的意义，清楚每一步的后果。
+> 如果你是非虚拟机安装，那么还是请注意每一步的意义，清楚每一步的后果。
 
 4. 设置名字和主机名、密码等
    ![](https://img.makis-life.cn/images/20251110181431337.png?x-oss-process=style/yasuo)
-   > 其实这一步就可以直接叫hadoop了，后续实验基本用不上默认用户。
-   > 密码建议非常弱小的密码，因为后续我们将会一遍又一遍地频繁输入，你也不想每次都输入大小写字母数字+特殊符号的密码吧...真机看自己
+   > 密码建议非常弱小的密码，因为后续我们将会一遍又一遍地频繁输入，你也不想每次都输入大小写字母数字+特殊符号的密码吧...
    > 可选取消勾选`Require my password to log in`，方便。
 
 下一步，选择时区后点击安装即可。
@@ -94,53 +97,54 @@ sudo apt update
 sudo apt install -y wget curl vim zip unzip tar openssh-server htop lsof net-tools
 ```
 
+> 这就是 linux 安装软件的方法，apt 是包管理器，还有pacman,yum等，不同系统的默认包管理器不同，比如 ArchLinux 使用 pacman
+
 ## Ubuntu Server
 
 1. 选择`Try or install ubuntu`
 2. 建议选英文
    ![](https://img.makis-life.cn/images/20251110181431338.png?x-oss-process=style/yasuo)
 
-> 强烈建议在使用Linux系统时默认使用英文作为首选语言，中文输入法可通过安装fcitx5或者ibus解决。
+> 建议在使用 Linux 系统时默认使用英文作为首选语言，中文输入法可通过安装 fcitx5 或者 ibus 解决。
 
 3. 然后一直`Enter`
-4. 通过`Tab`切换选择，安装minimized
+4. 通过`Tab`切换选择，安装 minimized
    ![](https://img.makis-life.cn/images/20251110181431339.png?x-oss-process=style/yasuo)
 5. 下一步是网络配置，这一步确保之前选择了[桥接](#network)模式，会发现已经自动帮我们配置好了新的IP。
 
    ![](https://img.makis-life.cn/images/20251110181431340.png?x-oss-process=style/yasuo)
 
    > 也可手动分配ip,例如 namenode 是 192.168.1.200/24, dn1 是 201, dn2 是 202
-6. 一直下一步，会到选择镜像(mirror)配置，会自动选择镜像站，正常测试到清华源即可
+
+4. 一直下一步，会到选择镜像(mirror)配置，会自动选择镜像站
    ![](https://img.makis-life.cn/images/20251110181431341.png?x-oss-process=style/yasuo)
-7. 存储配置也是默认即可
+5. 存储配置也是默认即可
    ![](https://img.makis-life.cn/images/20251110181431342.png?x-oss-process=style/yasuo)
-   > 真机这一步必须谨慎配置，尤其是和Windows共存一块硬盘的情况。
 
 一直下一步，在最后选择`Continue`继续即可。
 
-8. 配置用户名、主机名以及密码
-![](https://img.makis-life.cn/images/20251110181431343.png?x-oss-process=style/yasuo)
+6. 配置用户名、主机名以及密码
+   ![](https://img.makis-life.cn/images/20251110181431343.png?x-oss-process=style/yasuo)
 
-> 其实这一步就可以直接叫hadoop了，后续实验基本用不上默认用户。
-> 密码建议非常弱小的密码，因为后续我们将会<u>一遍又一遍地频繁输入</u>，你也不想每次都输入*大小写字母数字+特殊符号*的密码吧...真机看自己
+> 密码建议可以使用弱密码，因为后续我们将会<u>一遍又一遍地频繁输入</u>，你也不想每次都输入*大小写字母数字+特殊符号*的密码吧...
 
-9. 一直下一步，选择安装openssh-server ![](https://img.makis-life.cn/images/20251110181431344.png?x-oss-process=style/yasuo)
+7. 一直下一步，选择安装openssh-server ![](https://img.makis-life.cn/images/20251110181431344.png?x-oss-process=style/yasuo)
 
    > 忘记勾选也没事，后续sudo apt install openssh-server就可以了
 
-10. 这一步是问你是否要预装一些服务器应用，我们用不上，后续需要使用也可以手动安装，这一步选择`Done`就开始安装系统了
+8. 这一步是问你是否要预装一些服务器应用，我们用不上，后续需要使用也可以手动安装，这一步选择`Done`就开始安装系统了
    ![](https://img.makis-life.cn/images/20251110181431345.png?x-oss-process=style/yasuo)
-11. 等待一会后，选择`Reboot Now`，一会会提示你拔出安装媒介，不必操作按Enter，随后即可进入全新的Ubuntu Server
+9. 等待一会后，选择`Reboot Now`，一会会提示你拔出安装媒介，不必操作按Enter，随后即可进入全新的Ubuntu Server
    ![](https://img.makis-life.cn/images/20251110181431346.png?x-oss-process=style/yasuo)
-12. 输入用户名以及密码即可登录进入系统
+10. 输入用户名以及密码即可登录进入系统
    ![](https://img.makis-life.cn/images/20251110181431347.png?x-oss-process=style/yasuo)
-   > [!warning]
-   > 公网主机请勿展示sshkey
+
+> [!warning]
+> 如果你选的是云服务器请勿展示sshkey
 
 ### 设置时区
 
-ubuntuserver默认使用UTC时区，Hadoop对分布式节点时间要求很高，否则日志和任务调度会出错。
-要么集群统一用UTC，但建议还是都调回东八区。
+ubuntuserver 默认使用UTC时区，调回东八区。
 
 ```
 sudo apt install -y chrony
