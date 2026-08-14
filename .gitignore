@@ -1,7 +1,6 @@
 node_modules
-package-lock.json
-docs/.vitepress/cache
-docs/.vitepress/dist
-docs/.trash
-docs/.obsidian/
+
+**/cache/
+**/.trash/
+**/.obsidian/
 docs/bigdata/
