@@ -20,7 +20,7 @@ features:
   - title: "HBase"
     details: "探索 HBase 的列式存储模型，掌握表设计、CRUD 操作与 Shell 命令使用，理解其在大规模数据管理中的优势。"
   - title: "数据库"
-    details: "对比常见 NoSQL 系统，理解键值存储、文档数据库与列族数据库的应用场景。"
+    details: "对比常见的 SQL 工具，理解键值存储、文档数据库与列族数据库的应用场景。"
   - title: "云数据库实验"
     details: "学习如何在云环境中部署与使用关系型与非关系型数据库，如 MySQL、RDS、以及分布式云存储方案。"
   - title: "MapReduce"
@@ -31,36 +31,42 @@ features:
 
 本教程使用以下组件/软件版本：
 
-| 软件名称      | 版本        |
-| ------------- | ----------- |
-| Ubuntu 虚拟机 | 24.04.4 LTS |
-| Hadoop        | 3.4.2       |
-| HBase         | 2.6.3       |
-| Hive          | 4.2.0       |
-| Zookeeper     | 3.8.5       |
-| Spark         | 4.0.1       |
-| Scala         | 2.13.16     |
-| OpenJDK       | 21          |
+| 软件名称      | 版本      |
+| ------------- | --------- |
+| Ubuntu 虚拟机 | 26.04 LTS |
+| Hadoop        | 3.5.0     |
+| HBase         | 3.0.0     |
+| Hive          | 4.2.0     |
+| Zookeeper     | 3.9.5     |
+| Spark         | 4.2.0     |
+| OpenJDK       | 17        |
 
 ## TODO
 
 - [x] 实验1 ✅ 2025-12-10
+
   - [x] 虚拟机安装 ✅ 2025-11-08
     - [x] Vmware🔼 🏁 ✅ 2025-12-10
     - [x] VirtualBox ✅ 2025-11-08
     - [x] Desktop ✅ 2025-11-08
     - [x] Server ✅ 2025-11-09
     - [x] sharedFolder ✅ 2025-11-08
+
 - [x] 实验2 ✅ 2025-11-10
 - [x] 实验3 ✅ 2025-11-10
+
   - [x] Java ✅ 2025-11-21
   - [x] 如何优雅地关闭hbase ✅ 2025-11-20
+
 - [x] 实验4 ✅ 2025-11-11
+
   - [x] RDS ✅ 2025-11-18
     - [x] ECS install MySQL ✅ 2025-11-15
     - [x] Windows 连接 RDS ✅ 2025-11-15
   - [x] SQLcompare ✅ 2025-11-11
+
 - [x] 实验5 ✅ 2025-11-10
+
   - [x] Java ✅ 2025-12-10
   - [x] Python ✅ 2025-11-11
 
@@ -79,30 +85,15 @@ features:
 如果您想为这个项目做出贡献（增加问题、修复错误、添加实验内容等），请按照以下步骤：
 
 1. **Fork 仓库** - 点击页面右上角的 "Fork" 按钮，将仓库复制到您的 GitHub 账户
-
 2. **克隆仓库** - 将您 fork 的仓库克隆到本地：
 
    ```bash
    git clone https://github.com/您的用户名/bigDataSpeedRUN.git
    ```
 
-3. **创建分支** - 为您的功能或修复创建一个新分支：
-
-   ```bash
-   git checkout -b feature/您的功能名称
-   ```
-
-4. **进行修改** - 在本地进行您的修改和改进
-
-5. **提交更改** - 提交您的更改并推送到您的 fork：
-
-   ```bash
-   git add .
-   git commit -m "描述本次更改"
-   git push origin feature/您的功能名称
-   ```
-
-6. **创建 Pull Request** - 在 GitHub 上从您的分支创建一个 Pull Request 到原始仓库
+3. **进行修改** - 在本地进行您的修改和改进
+4. **提交更改** - 提交您的更改并推送到您的 fork：
+5. **创建 Pull Request** - 在 GitHub 上从您的分支创建一个 Pull Request 到原始仓库
 
 ### 贡献名单
 
