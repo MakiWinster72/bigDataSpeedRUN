@@ -7,10 +7,17 @@
 ① 创建 `hadoop` 用户并加入 sudo 组
 
 ```bash
-sudo useradd -m -s /bin/bash hadoop
+sudo useradd -m -s /bin/bash -G sudo hadoop
 sudo passwd hadoop
 # 这里会让你输入两次密码，输入时是看不见的，不过好像26.04能看见*了
 ```
+
+> 其实不应该有 -G sudo, 这里意思是将 hadoop 添加到 sudo 组
+> 这样 hadoop 用户才能执行带 sudo 的命令，sudo 可以理解为临时获取 root 的权限执行命令
+> 既然 hadoop 可以越权的话，那分用户的权限管理就没意义了
+> 这里仍然建议添加 -G sudo 是因为同学们对多用户和权限管理还比较模糊，太多命令
+> 如果后续需要 sudo 的时候无法执行，可能会一脸懵，不如就直接让hadoop可以sudo算了
+> 爱学习的同学可以去掉 -G sudo, 需要 sudo 时使用其他用户或root用户再执行，如apt update
 
 > -m 表示创建用户home目录，此处是 /home/hadoop
 > -s 表示制定 shell, 这里是指定 bash 的意思, 还有 zsh,fish 等，例如windows是 powershell, 有兴趣的同学可以学习下。
@@ -18,7 +25,7 @@ sudo passwd hadoop
 ② 切换到 hadoop 用户
 
 ```bash
-su hadoop
+su - hadoop
 ```
 
 ## 配置 localhost 的 ssh 免密码登录
@@ -26,6 +33,7 @@ su hadoop
 ① 安装 SSH 服务
 
 ```bash
+# 如果上面没有 -G sudo, 那么现在 hadoop 就无法使用 sudo, 你就无法安装软件了，应该切换到其他用户或root安装
 sudo apt update && sudo apt install openssh-server
 ```
 
@@ -100,7 +108,7 @@ source ~/.profile
 
 ```bash
 java -version
-# 应当输出对应的版本，按教程来是 openjdk17, 也可能你安装了21/25
+# 应当输出对应的版本，按教程应为 OpenJDK 17
 ```
 
 ---
@@ -114,8 +122,10 @@ java -version
 ② 解压到 `/opt/hadoop`
 
 ```bash
-mkdir -p /opt/hadoop
-sudo tar -zxf hadoop-3.4.2.tar.gz -C /opt/hadoop
+# 如果一开始没有 -G sudo, 那么这里你就无法创建这个文件夹，其实应该切换到root执行
+sudo mkdir -p /opt/hadoop
+sudo tar -xzf hadoop-3.5.0.tar.gz -C /opt/hadoop --strip-components=1
+sudo chown -R hadoop:hadoop /opt/hadoop
 ```
 
 > 把 -xzf 改成 -xzvf, 你就可以看到解压的细节
@@ -153,7 +163,7 @@ cd /opt/hadoop
 ② 创建输入目录
 
 ```bash
-mkdir input
+mkdir -p input
 ```
 
 ③ 将配置文件复制到输入目录
@@ -164,8 +174,14 @@ cp ./etc/hadoop/*xml ./input
 
 ④ 运行 Grep 示例
 
+如果之前运行过示例，先删除旧的输出目录：
+
 ```bash
-./bin/hadoop jar /opt/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-examples-3.4.2.jar grep ./input ./output 'dfs[a-z.]+'
+rm -rf ./output
+```
+
+```bash
+./bin/hadoop jar /opt/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-examples-3.5.0.jar grep ./input ./output 'dfs[a-z.]+'
 ```
 
 ⑤ 查看结果

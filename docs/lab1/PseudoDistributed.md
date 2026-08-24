@@ -4,6 +4,11 @@
 
 > 你可以直接 vim 文件路径 编辑，也可以 [vscode编辑](../other/vscodessh.md)
 
+```bash
+vim $HADOOP_HOME/etc/hadoop/core-site.xml
+vim $HADOOP_HOME/etc/hadoop/hdfs-site.xml
+```
+
 **core-site.xml**
 
 ```xml
@@ -59,7 +64,7 @@ start-dfs.sh
 ```
 
 > 若报错找不到 `JAVA_HOME`，需在 `$HADOOP_HOME/etc/hadoop/hadoop-env.sh` 中找到 JAVA_HOME, 取消注释然后等号后面添加jdk的路径
-> `/usr/lib/jvm/java-17-openjdk`
+> `export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64`
 
 使用 `jps` 可查看 Hadoop 启动的 Java 进程，如：
 
@@ -98,17 +103,20 @@ cd $HADOOP_HOME
 hdfs dfs -mkdir -p /user/hadoop
 
 # 新建 input 目录
-hdfs dfs -mkdir /user/hadoop/input
+hdfs dfs -mkdir -p /user/hadoop/input
 
 # 上传配置文件到 HDFS
-hdfs dfs -put ./etc/hadoop/*.xml /user/hadoop/input
+hdfs dfs -put -f ./etc/hadoop/*.xml /user/hadoop/input
+
+# 删除上次运行产生的输出目录（首次运行时不会报错）
+hdfs dfs -rm -r -f /user/hadoop/output
 
 # 运行示例程序 Grep
 # 这里的版本号可能已经对不上了，善用 tab 补全命令，也能降低自己打错字的概率
-hadoop jar /opt/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-examples-3.4.2.jar grep /user/hadoop/input output 'dfs[a-z.]+'
+hadoop jar /opt/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-examples-3.5.0.jar grep /user/hadoop/input /user/hadoop/output 'dfs[a-z.]+'
 
 # 查看结果
-hdfs dfs -cat output/*
+hdfs dfs -cat /user/hadoop/output/*
 ```
 
 ![](https://img.makis-life.cn/images/20251110181522750.png?x-oss-process=style/yasuo)
