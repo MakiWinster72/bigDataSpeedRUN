@@ -35,7 +35,7 @@ sudo apt update && sudo apt install openssh-server
 ssh localhost
 ```
 
-> localhost 表示连接自己，可以 `cat /ets/hosts` 查看 hosts 的内容，localhost被映射为127.0.0.1 的本地回环地址，这个在后续《计算机网络》会学习到。
+> localhost 表示连接自己，可以 `cat /etc/hosts` 查看 hosts 的内容，localhost被映射为127.0.0.1 的本地回环地址，这个在后续《计算机网络》会学习到。
 > 这里会让你输入密码
 
 ③ 生成密钥并配置免密登录
@@ -114,6 +114,7 @@ java -version
 ② 解压到 `/opt/hadoop`
 
 ```bash
+mkdir -p /opt/hadoop
 sudo tar -zxf hadoop-3.4.2.tar.gz -C /opt/hadoop
 ```
 
