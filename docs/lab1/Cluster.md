@@ -1,6 +1,3 @@
-> [!tip] 🎉
-> 已有sh脚本可一键安装完成 -> [shell](../other/shell.md#hadoop完全分布式)
-
 # Hadoop 完全分布式集群安装指南
 
 ## 环境准备
