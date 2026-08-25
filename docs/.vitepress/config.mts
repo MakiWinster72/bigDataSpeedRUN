@@ -81,6 +81,7 @@ export default defineConfig({
       {
         text: "其他资料",
         items: [
+          { text: "实验前基础知识", link: "/other/preKnowages" },
           { text: "资源下载", link: "/resources" },
           { text: "sh脚本一键安装", link: "/other/shell" },
           { text: "共享文件夹", link: "/lab1/sharedFolder" },
