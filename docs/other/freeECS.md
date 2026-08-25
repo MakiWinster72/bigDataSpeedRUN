@@ -77,7 +77,7 @@
 
 ## 开启 CDT
 
-打开 ![页面](https://cdt.console.aliyun.com/overview)
+打开 [页面](https://cdt.console.aliyun.com/overview)
 
 在这里把ECS升级为CDT计费，这样才会使用每月20GB的免费额度
 ![](https://img.makis-life.cn/imagesNEW/20260824122724158.png?x-oss-process=style/yasuo)
