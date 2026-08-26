@@ -1,4 +1,4 @@
-## 安装 mysql(mariadb)
+## 安装 MySQL
 
 1. 连接 ECS 服务器
 
@@ -6,24 +6,26 @@
 ssh 用户名@ECS公网IP
 ```
 
-2. 安装 MySQL(此处以 Ubuntu24.04 为例)
+2. 安装 MySQL（此处以 Ubuntu26.04 为例）
 
 ```bash
 sudo apt update
-sudo apt install mariadb-server -y
-sudo systemctl start mariadb
-sudo systemctl enable mariadb // 开机自启
+sudo apt install mysql-server -y
+sudo systemctl start mysql
+sudo systemctl enable mysql // 开机自启
 ```
+
+> 若提示找不到 `mysql-server` 包，先启用 universe 软件仓库：`sudo add-apt-repository universe` 并重新 `sudo apt update`。Ubuntu 26.04 的 `mysql-server` 为 MySQL 8.4。
 
 3. 检查运行状态
 
 ```bash
-sudo systemctl status mariadb
+sudo systemctl status mysql
 ```
 
 ![](/images/mysqlInstall/20251203065924507.png)
 
-> mariadb 正常运行中
+> mysql 正常运行中
 
 ## 配置 mysql
 
@@ -47,14 +49,20 @@ sudo mysql_secure_installation
 ![image.png](/images/mysqlInstall/20251203071012946.png)
 
 刷新 privileges
-![](/images/mysqlInstall/20251205082636201.png) 2. 进入 mariadb
+![](/images/mysqlInstall/20251205082636201.png)
+
+2. 进入 mysql
 
 ```bash
-sudo mariadb
+sudo mysql
 ```
 
-![](/images/mysqlInstall/20251205082636202.png) 3. **创建用户并允许远程访问：**  
- 假设密码是 `your_password`，远程 IP 可以用 `%` 表示任意 IP：
+![](/images/mysqlInstall/20251205082636202.png)
+
+> Ubuntu 上 MySQL root 默认使用 `auth_socket` 认证，`sudo mysql` 即可免密进入；如需密码登录可执行 `ALTER USER 'root'@'localhost' IDENTIFIED WITH caching_sha2_password BY '新密码';`
+
+3. **创建用户并允许远程访问：**
+  假设密码是 `your_password`，远程 IP 可以用 `%` 表示任意 IP：
 
 ```mysql
 CREATE USER 'user'@'%' IDENTIFIED BY 'your_password';
@@ -83,7 +91,7 @@ exit
 
 ## 修改配置文件允许远程访问
 
-编辑配置文件 `/etc/mysql/my.cnf
+编辑配置文件 `/etc/mysql/mysql.conf.d/mysqld.cnf`
 
 ```cnf
 [mysqld]
@@ -92,18 +100,18 @@ bind-address = 0.0.0.0
 
 ![](/images/mysqlInstall/20251205082636206.png)
 
-> 或使用`sudo mariadb --verbose --help | grep -A 1 "Default options"`查看正在使用哪个配置文件
+> 或使用`sudo mysqld --verbose --help | grep -A 1 "Default options"`查看正在使用哪个配置文件
 
-重启 mariadb
+重启 mysql
 
 ```bash
-sudo systemctl restart mariadb
+sudo systemctl restart mysql
 ```
 
 回到本机，远程连接我们的数据库
 
 ```bash
-mariadb -u user -p -h ip地址 --ssl=0
+mysql -u user -p -h ip地址 --ssl-mode=DISABLED
 ```
 
-> user 是创建的 mysql 用户名，ip 地址为 ECS 的公网地址，--ssl=0 指取消加密传输，若有 ssl 证书也可自行配置
+> user 是创建的 mysql 用户名，ip 地址为 ECS 的公网地址，--ssl-mode=DISABLED 指取消加密传输，若有 ssl 证书也可自行配置
