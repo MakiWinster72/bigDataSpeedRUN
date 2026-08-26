@@ -8,7 +8,7 @@
 为节省时间可预先下载好安装包与 sh 脚本放与同一目录下。脚本内也提供了下载连接[resources](../resources.md)，若未检测到安装包会询问是否在线下载。
 ![111](/images/shell/20251110181116139.png)
 
-> 从 windows 向虚拟机传输文件可参考 [sharedFolder](../lab1/sharedFolder.md)、[otherWaysTransferFile2VM](otherWaysTransferFileToVM.md)
+> 从 windows 向虚拟机传输文件可参考 [otherWaysTransferFile2VM](otherWaysTransferFileToVM.md)
 > 为脚本赋予执行权限：
 
 ```bash
@@ -43,7 +43,7 @@ sudo chmod ~/hadoopInstall.sh
 为节省时间可预先下载好安装包与 sh 脚本放与同一目录下。脚本内也提供了下载连接，若未检测到安装包会询问是否在线下载[resources](../resources.md)。
 ![](/images/shell/20251110181116142.png)
 
-> 从 windows 向虚拟机传输文件可参考 [sharedFolder](../lab1/sharedFolder.md)、[otherWaysTransferFile2VM](otherWaysTransferFileToVM.md)
+> 从 windows 向虚拟机传输文件可参考 [otherWaysTransferFile2VM](otherWaysTransferFileToVM.md)
 
 ```bash
 chmod +x hadoopCluster.sh
@@ -67,7 +67,7 @@ bash hadoopCluster.sh
 
 ![](/images/shell/20251110181116147.png)
 
-> 从 windows 向虚拟机传输文件可参考 [sharedFolder](../lab1/sharedFolder.md)、[otherWaysTransferFile2VM](otherWaysTransferFileToVM.md)
+> 从 windows 向虚拟机传输文件可参考 [otherWaysTransferFile2VM](otherWaysTransferFileToVM.md)
 
 添加执行权限
 
