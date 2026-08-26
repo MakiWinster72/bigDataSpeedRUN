@@ -46,7 +46,7 @@
 ##### linux
 
 ```bash
-mariadb -h 数据库地址 -P 3306 -u 用户名 -p --ssl=0
+mysql -h 数据库地址 -P 3306 -u 用户名 -p --ssl-mode=DISABLED
 ```
 
 ##### windows
@@ -58,6 +58,6 @@ TODO
 > [!note]
 > 其中数据库地址是`rm...`很长的地址
 > 用户名是刚才创建的普通用户
-> 最后的`--ssl=0`意思是取消使用 ssl 协议，我们没有 ssl 证书
+> 最后的`--ssl-mode=DISABLED`意思是取消使用 ssl 协议，我们没有 ssl 证书
 
 输入密码后即进入数据库，接下来就是与本地 MySQL 一样的操作了。
