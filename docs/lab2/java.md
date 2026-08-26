@@ -3,7 +3,7 @@
 > 需确保已正确配置 `HADOOP_HOME` 环境变量。
 > [Hadoop伪分布式安装](../lab1/PseudoDistributed.md)
 
-> 因为要写 java 程序，可以选择使用 VSCode 远程登录，或者Ubuntu Desktop 的直接在虚拟机安装 VSCode，也可以尝试新的编辑器 Neovim！
+> 因为要写 java 程序，可以选择使用 [VSCode 远程登录](../other/vscodessh.md)，或者Ubuntu Desktop 的直接在虚拟机安装 VSCode，也可以 ssh 后尝试 Neovim！
 
 ## 一、编译与运行环境举例
 
@@ -11,8 +11,6 @@
 
 ```bash
 vim UploadFileHDFS.java
-
-# 或安装了 neovim 的使用 nvim
 ```
 
 2. 使用 `javac` 并显式加入 Hadoop 依赖
