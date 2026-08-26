@@ -24,13 +24,14 @@ enable 表示开机自启，--now 表示现在就启动
 
 现在就很方便传输文件了。
 
+TODO: filezilla截图
+
 ## Python HTTP Server
 
 > 此方法适用于 Ubuntu Desktop, 就是依赖虚拟机里面有浏览器
+> 巨好用，局域网屡试不爽的方案
 
 #### Windows 启动 Python http 服务器
-
-> 巨好用，局域网屡试不爽的方案
 
 按下 `Win+R`，输入 cmd，回车
 ![](/images/otherWaysTransferFileToVM/20251110181534127.png)
