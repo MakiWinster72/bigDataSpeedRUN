@@ -92,6 +92,12 @@ hdfs://namenode:8020
 
 ## 三、编译 Java 程序
 
+如果右下角有提示安装插件，那么安装就好：
+
+![](https://img.makis-life.cn/imagesNEW/20260826171652818.png?x-oss-process=style/yasuo)
+
+如果你错过了这个提示，也可以按 Ctrl + Shift + x 进入扩展市场，搜索插件安装。
+
 实验代码位于 `/home/hadoop/lab2-java/`：
 
 ```bash
