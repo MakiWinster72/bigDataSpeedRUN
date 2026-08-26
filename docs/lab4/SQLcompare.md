@@ -8,8 +8,6 @@
 
 # 1️⃣ MySQL
 
-> [!note]
-> 本实验使用 Ubuntu 26.04 自带的 MySQL 8.4（`mysql-server`）。若提示找不到包，先启用 universe 仓库：`sudo add-apt-repository universe`。
 
 ### 实验要求
 

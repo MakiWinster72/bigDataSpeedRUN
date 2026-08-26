@@ -13,14 +13,16 @@ username: 用户名
 Password: 密码
 Port: 22
 
-虚拟机 IP 使用 `ip a` 查看，一般是 172 或者 192 或者 10 开头的，常给家里弄网络的同学肯定很熟悉 192.168.x.xxx
-
-然后点击快速连接，如果连不上，请检查 Ubuntu 是否[开启 ssh](./enableSSH.md) 了。
-
+> [!note]
+> 虚拟机 IP 使用 `ip a` 查看，一般是 172 或者 192 或者 10 开头的，常给家里弄网络的同学肯定很熟悉 192.168.x.xxx
+> 
+> 然后点击快速连接，如果连不上，请检查 Ubuntu 是否[开启 ssh](./enableSSH.md) 了。
+> 
 > 开启ssh: sudo apt install openssh-server
 > 然后 systemctl enable --now ssh
+> 
+> enable 表示开机自启，--now 表示现在就启动
 
-enable 表示开机自启，--now 表示现在就启动
 
 现在就很方便传输文件了。
 
