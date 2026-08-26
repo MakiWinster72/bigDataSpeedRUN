@@ -1,1 +1,11 @@
 /* VitePress Default Theme */
+
+/* 正文图片：可点击聚焦查看的视觉提示 */
+.vp-doc img {
+  cursor: zoom-in;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.vp-doc img:hover {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
+}
