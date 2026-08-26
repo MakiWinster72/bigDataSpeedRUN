@@ -70,7 +70,7 @@ export default defineConfig(({ mode }) => {
 
     themeConfig: {
       logo: "/favicons.svg",
-      siteTitle: "Big Data",
+      siteTitle: "大数据技术原理",
       outline: {
         level: [2, 3],
       },
@@ -83,6 +83,10 @@ export default defineConfig(({ mode }) => {
         {
           text: "开始",
           link: "/quickstart",
+        },
+        {
+          text: "实验前基础知识",
+          link: "/other/preKnowages",
         },
         {
           text: "实验一：虚拟机环境",
@@ -130,13 +134,11 @@ export default defineConfig(({ mode }) => {
         {
           text: "其他资料",
           items: [
-            { text: "实验前基础知识", link: "/other/preKnowages" },
-            { text: "资源下载", link: "/resources" },
-            { text: "sh脚本一键安装", link: "/other/shell" },
             {
-              text: "更多文件传输方式",
+              text: "向Linux主机传输文件",
               link: "/other/otherWaysTransferFileToVM",
             },
+            { text: "资源下载", link: "/resources" },
             { text: "领取ECS", link: "/other/freeECS" },
             { text: "领取RDS", link: "/other/freeRDS" },
           ],
