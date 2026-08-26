@@ -1,6 +1,6 @@
 > [!note]
 > 本教程演示如何通过 **Java 程序** 实现 Hadoop Shell 的常见文件操作，包括上传、下载、查看、删除、移动等。
-> 需确保已正确配置 `HADOOP_HOME` 环境变量。
+> 需确保 `hadoop`、`hdfs`、`javac` 和 `jar` 命令可用。只要 `hadoop` 已加入 `PATH`，通常不必额外设置 `HADOOP_HOME`。
 > [Hadoop伪分布式安装](../lab1/PseudoDistributed.md)
 
 > 因为要写 java 程序，可以选择使用 [VSCode 远程登录](../other/vscodessh.md)，或者Ubuntu Desktop 的直接在虚拟机安装 VSCode，也可以 ssh 后尝试 Neovim！
@@ -19,19 +19,21 @@ vim UploadFileHDFS.java
 javac -cp $(hadoop classpath) *.java
 ```
 
-3. 打包为jar文件
+3. 打包为 JAR 文件
 
 ```bash
-jar -cvf jar文件名 class文件
+jar -cvf 程序名.jar 类名.class
 ```
 
-> 或直接运行 `java -cp .:$(hadoop classpath) 类 参数1 参数2...`
+> 也可以不打包，直接运行：`java -cp ".:$(hadoop classpath)" 类名 参数1 参数2...`。Linux/macOS 的 classpath 分隔符是 `:`；Windows 是 `;`。
 
 4. 运行示例
 
 ```bash
-hadoop jar jar文件 函数 参数1 参数2
+hadoop jar 程序名.jar 类名 参数1 参数2...
 ```
+
+> 本教程生成的 JAR 没有在清单中指定主类，因此 `hadoop jar` 后必须写类名。
 
 ---
 
@@ -39,7 +41,7 @@ hadoop jar jar文件 函数 参数1 参数2
 
 ### ① 上传文件（追加或覆盖）
 
-**UploadFileHDFS.java**
+文件：`UploadFileHDFS.java`
 
 ```java
 import org.apache.hadoop.conf.Configuration;
@@ -98,7 +100,7 @@ hdfs dfs -appendToFile 本地文件 HDFS目标路径
 
 ### ② 下载文件（自动重命名）
 
-**DownloadFileHDFS.java**
+文件：`DownloadFileHDFS.java`
 
 ```java
 import org.apache.hadoop.conf.Configuration;
@@ -117,11 +119,13 @@ public class DownloadFileHDFS {
         Path hPath = new Path(hdfsFile);
         Path lPath = new Path(localFile);
 
-        if (Files.exists(Paths.get(localFile))) {
-            lPath = new Path(localFile + "_new");
+        int suffix = 0;
+        while (Files.exists(Paths.get(lPath.toString()))) {
+            suffix++;
+            lPath = new Path(localFile + "_new" + (suffix == 1 ? "" : suffix));
         }
 
-        fs.copyToLocalFile(hPath, lPath);
+        fs.copyToLocalFile(false, hPath, lPath, true);
         fs.close();
     }
 }
@@ -148,7 +152,7 @@ hadoop jar DownloadFileHDFS.jar DownloadFileHDFS /input/test /home/hadoop/test
 ```
 
 说明：  
-当 `/home/hadoop/test` 已存在时，程序会自动将目标路径改为 `/home/hadoop/test_new`，避免覆盖本地已有文件。
+当 `/home/hadoop/test` 已存在时，程序会依次尝试 `/home/hadoop/test_new`、`/home/hadoop/test_new2` 等名称，避免再次冲突。`copyToLocalFile` 的最后一个参数设为 `true`，可避免在本地生成 `.crc` 校验文件。
 
 **对应命令：**
 
@@ -161,7 +165,7 @@ mv 本地路径 本地路径_new
 
 ### ③ 输出文件内容到终端
 
-**CatFileHDFS.java**
+文件：`CatFileHDFS.java`
 
 ```java
 import org.apache.hadoop.conf.Configuration;
@@ -215,7 +219,7 @@ hdfs dfs -cat HDFS文件路径
 
 ### ④ 显示文件属性
 
-**FileInfoHDFS.java**
+文件：`FileInfoHDFS.java`
 
 ```java
 import org.apache.hadoop.conf.Configuration;
@@ -271,7 +275,7 @@ hdfs dfs -ls -d HDFS文件路径
 
 ### ⑤ 递归列出目录内容
 
-**ListDirHDFS.java**
+文件：`ListDirHDFS.java`
 
 ```java
 import org.apache.hadoop.conf.Configuration;
@@ -330,7 +334,7 @@ hdfs dfs -ls -R HDFS目录路径
 
 ### ⑥ 创建或删除文件（自动建目录）
 
-**CreateDeleteFileHDFS.java**
+文件：`CreateDeleteFileHDFS.java`
 
 ```java
 import org.apache.hadoop.conf.Configuration;
@@ -347,10 +351,15 @@ public class CreateDeleteFileHDFS {
         Path path = new Path(filePath);
 
         if (create) {
-            if (!fs.exists(path.getParent())) fs.mkdirs(path.getParent());
-            fs.create(path).close();
-        } else {
-            fs.delete(path, false);
+            Path parent = path.getParent();
+            if (parent != null && !fs.exists(parent) && !fs.mkdirs(parent)) {
+                throw new IOException("无法创建父目录: " + parent);
+            }
+            try (FSDataOutputStream ignored = fs.create(path, true)) {
+                // 创建空文件；文件已存在时覆盖为空文件
+            }
+        } else if (!fs.delete(path, false)) {
+            throw new IOException("文件不存在或删除失败: " + path);
         }
         fs.close();
     }
@@ -397,7 +406,7 @@ hdfs dfs -rm /dir1/dir2/file.txt
 
 ### ⑦ 创建或删除目录（递归）
 
-**CreateDeleteDirHDFS.java**
+文件：`CreateDeleteDirHDFS.java`
 
 ```java
 import org.apache.hadoop.conf.Configuration;
@@ -415,9 +424,11 @@ public class CreateDeleteDirHDFS {
         Path path = new Path(dirPath);
 
         if (create) {
-            fs.mkdirs(path);
-        } else {
-            fs.delete(path, recursive);
+            if (!fs.exists(path) && !fs.mkdirs(path)) {
+                throw new IOException("无法创建目录: " + path);
+            }
+        } else if (!fs.delete(path, recursive)) {
+            throw new IOException("目录不存在、非空且未启用递归删除，或删除失败: " + path);
         }
         fs.close();
     }
@@ -435,7 +446,7 @@ hdfs dfs -rm -r /dir1/dir2
 
 ### ⑧ 文件内容追加（开头或结尾）
 
-**AppendFileHDFS.java**
+文件：`AppendFileHDFS.java`
 
 ```java
 import org.apache.hadoop.conf.Configuration;
@@ -503,7 +514,7 @@ hadoop jar AppendFileHDFS.jar AppendFileHDFS /input/test append.txt false
 
 说明：  
 Hadoop 原生命令 `hdfs dfs -appendToFile` 只能在结尾追加。  
-此 Java 程序可以选择追加到文件开头或结尾。
+此 Java 程序可以选择追加到文件开头或结尾。开头追加的实现会把原文件完整读入内存，只适合实验用的小文件，不适合大文件。
 
 **对应命令（仅支持结尾追加）：**
 
@@ -515,7 +526,7 @@ hdfs dfs -appendToFile 本地文件 HDFS文件路径
 
 ### ⑨ 删除文件
 
-**DeleteFileHDFS.java**
+文件：`DeleteFileHDFS.java`
 
 ```java
 import org.apache.hadoop.conf.Configuration;
@@ -527,7 +538,11 @@ public class DeleteFileHDFS {
         String hdfsFile = args[0];
         Configuration conf = new Configuration();
         FileSystem fs = FileSystem.get(conf);
-        fs.delete(new Path(hdfsFile), false);
+        Path path = new Path(hdfsFile);
+        if (!fs.delete(path, false)) {
+            fs.close();
+            throw new IOException("文件不存在或删除失败: " + path);
+        }
         fs.close();
     }
 }
@@ -565,7 +580,7 @@ hdfs dfs -rm HDFS文件路径
 
 ### ⑩ 移动文件
 
-**MoveFileHDFS.java**
+文件：`MoveFileHDFS.java`
 
 ```java
 import org.apache.hadoop.conf.Configuration;
@@ -579,7 +594,12 @@ public class MoveFileHDFS {
 
         Configuration conf = new Configuration();
         FileSystem fs = FileSystem.get(conf);
-        fs.rename(new Path(srcPath), new Path(dstPath));
+        Path src = new Path(srcPath);
+        Path dst = new Path(dstPath);
+        if (!fs.rename(src, dst)) {
+            fs.close();
+            throw new IOException("移动失败，请检查源路径、目标路径及目标父目录: " + src + " -> " + dst);
+        }
         fs.close();
     }
 }
