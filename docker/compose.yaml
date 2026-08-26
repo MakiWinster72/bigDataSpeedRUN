@@ -1,0 +1,87 @@
+# Hadoop 分布式集群：HDFS（NameNode + DataNode）与 YARN（ResourceManager + NodeManager）
+# 大概占 2.18 GB
+services:
+  # HDFS 主节点：管理文件系统命名空间和数据块元信息
+  namenode:
+    # 使用本机已有的 Apache Hadoop 3.5.0 镜像
+    image: apache/hadoop:3.5.0
+    # 固定容器名，方便使用 docker exec、docker logs 等命令
+    container_name: hadoop-namenode
+    # Hadoop 配置通过该主机名访问 NameNode
+    hostname: namenode
+    # 启动 NameNode 前台进程
+    command: ["hdfs", "namenode"]
+    # 加载 HDFS、MapReduce 和 YARN 的公共配置
+    env_file: hadoop.env
+    environment:
+      # 当 /data/name 不存在时，镜像启动脚本会自动格式化 NameNode
+      ENSURE_NAMENODE_DIR: /data/name
+    volumes:
+      # 将 NameNode 元数据持久化到宿主机
+      - ./data/namenode:/data
+    ports:
+      # NameNode Web 管理界面：http://localhost:9870
+      - "9870:9870"
+      # HDFS RPC 端口，供客户端和 DataNode 连接
+      - "8020:8020"
+    # 接入集群内部网络，通过服务名互相访问
+    networks: [hadoop]
+    # Docker 启动后自动恢复服务，手动停止的情况除外
+    restart: unless-stopped
+
+  # HDFS 数据节点：实际存储文件数据块
+  datanode:
+    image: apache/hadoop:3.5.0
+    container_name: hadoop-datanode
+    hostname: datanode
+    # 启动 DataNode 前台进程
+    command: ["hdfs", "datanode"]
+    env_file: hadoop.env
+    # 先启动 NameNode；这里只控制启动顺序，不代表健康检查
+    depends_on: [namenode]
+    volumes:
+      # 将 HDFS 数据块持久化到宿主机
+      - ./data/datanode:/data
+    ports:
+      # DataNode Web 管理界面：http://localhost:9864
+      - "9864:9864"
+    networks: [hadoop]
+    restart: unless-stopped
+
+  # YARN 主节点：负责集群资源分配和作业调度
+  resourcemanager:
+    image: apache/hadoop:3.5.0
+    container_name: hadoop-resourcemanager
+    hostname: resourcemanager
+    # 启动 YARN ResourceManager
+    command: ["yarn", "resourcemanager"]
+    env_file: hadoop.env
+    # 等待 HDFS 两个服务进入启动流程后再启动
+    depends_on: [namenode, datanode]
+    ports:
+      # ResourceManager Web 管理界面：http://localhost:8088
+      - "8088:8088"
+    networks: [hadoop]
+    restart: unless-stopped
+
+  # YARN 工作节点：提供计算资源并运行任务容器
+  nodemanager:
+    image: apache/hadoop:3.5.0
+    container_name: hadoop-nodemanager
+    hostname: nodemanager
+    # 启动 YARN NodeManager
+    command: ["yarn", "nodemanager"]
+    env_file: hadoop.env
+    # 先启动 ResourceManager
+    depends_on: [resourcemanager]
+    ports:
+      # NodeManager Web 管理界面：http://localhost:8042
+      - "8042:8042"
+    networks: [hadoop]
+    restart: unless-stopped
+
+# 创建独立的 Docker Bridge 网络，提供服务名 DNS 解析
+networks:
+  hadoop:
+    # 固定实际网络名称，便于通过 docker network inspect 查看
+    name: hadoop-network
