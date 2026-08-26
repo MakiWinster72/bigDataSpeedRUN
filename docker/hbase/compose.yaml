@@ -1,0 +1,38 @@
+services:
+  zookeeper:
+    image: zookeeper:3.9.3
+    container_name: hbase-zookeeper
+    hostname: zookeeper
+    environment:
+      ZOO_MY_ID: 1
+      ZOO_STANDALONE_ENABLED: "true"
+    volumes:
+      - ./data/zookeeper:/data
+      - ./data/zookeeper-datalog:/datalog
+    ports:
+      - "2181:2181"
+    networks: [hadoop]
+    restart: unless-stopped
+
+  hbase:
+    build:
+      context: .
+      args:
+        HBASE_VERSION: 2.6.6
+    image: bigdata-hbase:2.6.6
+    container_name: hbase
+    hostname: hbase
+    depends_on:
+      - zookeeper
+    volumes:
+      - ../../docs/lab3/code:/home/hadoop/lab3/code
+    ports:
+      - "16010:16010"
+      - "16030:16030"
+    networks: [hadoop]
+    restart: unless-stopped
+
+networks:
+  hadoop:
+    external: true
+    name: hadoop-network

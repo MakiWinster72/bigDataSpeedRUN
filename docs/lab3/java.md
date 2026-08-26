@@ -1,295 +1,138 @@
-> [!note]  
-> 本教程演示如何使用 **Java 程序**和 **HBase Shell** 对 HBase 进行常用操作，包括列出表、扫描数据、修改列族、清空表以及统计行数。
->
-> 请先完成 [伪分布式](../lab1/PseudoDistributed.md) 安装。
+# HBase Java API 实验
 
-> 因为要写 java 程序，可以选择使用 VSCode 远程登录，或者Ubuntu Desktop 的直接在虚拟机安装 VSCode，也可以尝试新的编辑器 Neovim！
+本实验使用 HBase 2.6 API 完成表查询、数据扫描、列族修改、清空表和行数统计。请先完成 [HBase Docker 环境](./hbaseInstall.md)。
 
-## 一、列出所有表信息
+Java 源码已经分别保存在 `docs/lab3/code/`：
 
-**Java 实现**：
+- `ListTables.java`
+- `ScanTable.java`
+- `ModifyColumnFamily.java`
+- `TruncateTable.java`
+- `CountRows.java`
 
-```java
-import org.apache.hadoop.hbase.HBaseConfiguration;
-import org.apache.hadoop.hbase.client.Admin;
-import org.apache.hadoop.hbase.client.Connection;
-import org.apache.hadoop.hbase.client.ConnectionFactory;
-import org.apache.hadoop.hbase.HTableDescriptor;
+## 一、编译
 
-public class ListTables {
-    public static void main(String[] args) throws Exception {
-        org.apache.hadoop.conf.Configuration config = HBaseConfiguration.create();
-        try (Connection connection = ConnectionFactory.createConnection(config);
-             Admin admin = connection.getAdmin()) {
-
-            HTableDescriptor[] tables = admin.listTables();
-            for (HTableDescriptor table : tables) {
-                System.out.println("Table Name: " + table.getNameAsString());
-            }
-        }
-    }
-}
-```
-
-#### 运行
+通过 VS Code 连接 `hbase` 容器，或者执行：
 
 ```bash
-javac -cp $(hbase classpath) ListTables.java
-java -cp .:$(hbase classpath) ListTables
+docker exec -it hbase bash
 ```
 
-**HBase Shell 等价命令**：
+在容器中编译：
 
 ```bash
-hbase shell
+cd /home/hadoop/lab3/code
+javac -cp "$(hbase classpath)" *.java
+jar -cvf lab3-hbase.jar *.class
+```
+
+运行格式：
+
+```bash
+hbase org.apache.hadoop.util.RunJar lab3-hbase.jar 类名 参数...
+```
+
+也可以直接运行：
+
+```bash
+java -cp ".:$(hbase classpath)" 类名 参数...
+```
+
+## 二、准备测试表
+
+```bash
+hbase shell <<'EOF'
+create 'mytable', 'cf1'
+put 'mytable', 'row1', 'cf1:name', 'Alice'
+put 'mytable', 'row2', 'cf1:name', 'Bob'
+exit
+EOF
+```
+
+如果表已经存在，可先在 HBase Shell 中执行：
+
+```ruby
+disable 'mytable'
+drop 'mytable'
+```
+
+## 三、列出所有表
+
+```bash
+java -cp ".:$(hbase classpath)" ListTables
+```
+
+Shell 等价命令：
+
+```ruby
 list
 ```
 
----
-
-## 二、扫描表中所有记录
-
-**Java 实现**：
-
-```java
-import org.apache.hadoop.hbase.TableName;
-import org.apache.hadoop.hbase.client.*;
-import org.apache.hadoop.hbase.util.Bytes;
-
-public class ScanTable {
-    public static void main(String[] args) throws Exception {
-        if (args.length < 1) {
-            System.out.println("Usage: java ScanTable <table_name>");
-            System.exit(1);
-        }
-
-        String tableName = args[0];
-        org.apache.hadoop.conf.Configuration config = org.apache.hadoop.hbase.HBaseConfiguration.create();
-
-        try (Connection connection = ConnectionFactory.createConnection(config);
-             Table table = connection.getTable(TableName.valueOf(tableName))) {
-
-            Scan scan = new Scan();
-            try (ResultScanner scanner = table.getScanner(scan)) {
-                for (Result result : scanner) {
-                    result.listCells().forEach(cell -> {
-                        System.out.println(
-                            "Row: " + Bytes.toString(cell.getRowArray(), cell.getRowOffset(), cell.getRowLength()) +
-                            ", Column: " + Bytes.toString(cell.getFamilyArray(), cell.getFamilyOffset(), cell.getFamilyLength()) +
-                            ":" + Bytes.toString(cell.getQualifierArray(), cell.getQualifierOffset(), cell.getQualifierLength()) +
-                            ", Value: " + Bytes.toString(cell.getValueArray(), cell.getValueOffset(), cell.getValueLength())
-                        );
-                    });
-                }
-            }
-        }
-    }
-}
-```
-
-#### 运行
+## 四、扫描表记录
 
 ```bash
-# 编译
-javac -cp $(hbase classpath) ScanTable.java
-
-# 运行（假设要扫描的表名为 mytable）
-java -cp .:$(hbase classpath) ScanTable mytable
-
+java -cp ".:$(hbase classpath)" ScanTable mytable
 ```
 
-**HBase Shell 等价命令**：
+Shell 等价命令：
 
-```shell
+```ruby
 scan 'mytable'
 ```
 
----
+## 五、添加和删除列族
 
-## 三、添加或删除列族
-
-**Java 实现**：
-
-```java
-import org.apache.hadoop.hbase.HColumnDescriptor;
-import org.apache.hadoop.hbase.TableName;
-import org.apache.hadoop.hbase.client.*;
-
-public class ModifyColumnFamily {
-    public static void main(String[] args) throws Exception {
-        if (args.length < 1) {
-            System.out.println("Usage: java ModifyColumnFamily <table_name> [add_cf] [delete_cf]");
-            System.exit(1);
-        }
-
-        String tableNameStr = args[0];
-        String addCF = args.length >= 2 ? args[1] : null;
-        String delCF = args.length >= 3 ? args[2] : null;
-
-        org.apache.hadoop.conf.Configuration config = org.apache.hadoop.hbase.HBaseConfiguration.create();
-        try (Connection connection = ConnectionFactory.createConnection(config);
-             Admin admin = connection.getAdmin()) {
-
-            TableName tableName = TableName.valueOf(tableNameStr);
-
-            if (addCF != null && !addCF.isEmpty()) {
-                HColumnDescriptor newColumn = new HColumnDescriptor(addCF);
-                admin.addColumn(tableName, newColumn);
-                System.out.println("Added column family: " + addCF);
-            }
-
-            if (delCF != null && !delCF.isEmpty()) {
-                admin.deleteColumn(tableName, delCF.getBytes());
-                System.out.println("Deleted column family: " + delCF);
-            }
-
-            if ((addCF == null || addCF.isEmpty()) && (delCF == null || delCF.isEmpty())) {
-                System.out.println("No operation specified.");
-            }
-        }
-    }
-}
-```
-
-#### 运行
+添加列族：
 
 ```bash
-# 编译
-javac -cp $(hbase classpath) ModifyColumnFamily.java
-
-# 运行示例
-# 添加列族 newcf
-java -cp .:$(hbase classpath) ModifyColumnFamily mytable newcf
-
-# 删除列族 oldcf
-java -cp .:$(hbase classpath) ModifyColumnFamily mytable "" oldcf
-
+java -cp ".:$(hbase classpath)" ModifyColumnFamily mytable add newcf
 ```
 
-说明：
+删除列族：
 
-1. `$(hbase classpath)` 展开为 HBase 的依赖 jar 路径，保证编译和运行都能找到 HBase 类。
-2. `"."` 表示当前目录，确保能找到 `ModifyColumnFamily` 类。
-3. 添加列族时第二个参数为要添加的列族名，删除列族时第二个参数可填空字符串 `""`，第三个参数为要删除的列族名。
-4. 如果不传第二、第三个参数，程序会提示 `"No operation specified."`。
+```bash
+java -cp ".:$(hbase classpath)" ModifyColumnFamily mytable delete newcf
+```
 
-**HBase Shell 等价命令**：
+Shell 等价命令：
 
-```shell
-# 添加列族
+```ruby
 alter 'mytable', 'newcf'
-
-# 删除列族
-alter 'mytable', 'delete', 'oldcf'
+alter 'mytable', 'delete' => 'newcf'
 ```
 
-**添加或删除列（列族内单列）**：
+本示例使用 HBase 2.6 的 `ColumnFamilyDescriptor` API，不再使用旧版的 `HColumnDescriptor`。
 
-```shell
-# 添加单列
-put 'mytable', 'row1', 'cf1:newcolumn', 'value'
-
-# 删除单列
-delete 'mytable', 'row1', 'cf1:oldcolumn'
-```
-
----
-
-## 四、清空表数据
-
-**Java 实现**：
-
-```java
-import org.apache.hadoop.hbase.TableName;
-import org.apache.hadoop.hbase.client.*;
-
-public class TruncateTable {
-    public static void main(String[] args) throws Exception {
-        if (args.length < 1) {
-            System.out.println("Usage: java TruncateTable <table_name>");
-            System.exit(1);
-        }
-
-        String tableNameStr = args[0];
-        org.apache.hadoop.conf.Configuration config = org.apache.hadoop.hbase.HBaseConfiguration.create();
-
-        try (Connection connection = ConnectionFactory.createConnection(config);
-             Table table = connection.getTable(TableName.valueOf(tableNameStr))) {
-
-            try (ResultScanner scanner = table.getScanner(new Scan())) {
-                for (Result result : scanner) {
-                    Delete delete = new Delete(result.getRow());
-                    table.delete(delete);
-                }
-            }
-
-            System.out.println("All rows in table " + tableNameStr + " have been deleted.");
-        }
-    }
-}
-```
-
-#### 运行
+## 六、统计表行数
 
 ```bash
-# 编译
-javac -cp $(hbase classpath) TruncateTable.java
-
-# 运行示例
-java -cp .:$(hbase classpath) TruncateTable mytable
-
+java -cp ".:$(hbase classpath)" CountRows mytable
 ```
 
-**HBase Shell 等价命令**：
+Shell 等价命令：
 
-```shell
-truncate 'mytable'
-```
-
----
-
-## 五、统计表行数
-
-**Java 实现**：
-
-```java
-import org.apache.hadoop.hbase.client.*;
-import org.apache.hadoop.hbase.TableName;
-
-public class CountRows {
-    public static void main(String[] args) throws Exception {
-        if (args.length < 1) {
-            System.out.println("Usage: java CountRows <table_name>");
-            System.exit(1);
-        }
-
-        String tableNameStr = args[0];
-        org.apache.hadoop.conf.Configuration config = org.apache.hadoop.hbase.HBaseConfiguration.create();
-
-        try (Connection connection = ConnectionFactory.createConnection(config);
-             Table table = connection.getTable(TableName.valueOf(tableNameStr));
-             ResultScanner scanner = table.getScanner(new Scan())) {
-
-            int count = 0;
-            for (Result result : scanner) count++;
-            System.out.println("Total rows in table " + tableNameStr + ": " + count);
-        }
-    }
-}
-```
-
-#### 运行
-
-```bash
-# 编译
-javac -cp $(hbase classpath) CountRows.java
-
-# 运行示例
-java -cp .:$(hbase classpath) CountRows mytable
-```
-
-**HBase Shell 等价命令**：
-
-```shell
+```ruby
 count 'mytable'
 ```
+
+## 七、清空表
+
+```bash
+java -cp ".:$(hbase classpath)" TruncateTable mytable
+```
+
+程序通过 Admin API 禁用并清空表，同时保留原有 Region 分区。
+
+Shell 等价命令：
+
+```ruby
+truncate_preserve 'mytable'
+```
+
+## 八、清理编译产物
+
+```bash
+rm -f /home/hadoop/lab3/code/*.class /home/hadoop/lab3/code/lab3-hbase.jar
+```
+
+由于 `docs/lab3/code/` 已挂载到容器，删除操作会同步到宿主机。这里只删除编译产物，不要删除源码文件。

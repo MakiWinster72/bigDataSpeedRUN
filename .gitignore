@@ -7,3 +7,9 @@ node_modules
 **/.trash/
 **/.obsidian/
 docs/bigdata/
+
+# Docker 持久化数据与实验构建产物
+docker/*/data/
+docs/lab*/code/*.class
+docs/lab*/code/__pycache__/
+.venv/

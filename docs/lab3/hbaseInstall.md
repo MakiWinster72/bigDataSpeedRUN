@@ -1,187 +1,121 @@
-> [!note]
-> 本教程在 Ubuntu 24.04.03 lts 上演示安装 Hbase。
-> 请先安装好 hadoop:[伪分布式](../lab1/PseudoDistributed.md)
+# 使用 Docker 启动 HBase
 
-> [!tip] 🎉
-> 已有 sh 脚本可一键安装完成 -> [shell](../other/shell.md#hbase)
+本项目使用独立的 Docker Compose 配置运行 HBase，并将其接入实验一、实验二使用的 Hadoop HDFS 集群。
 
-## 安装 HBase 教程
+完整操作流程参见：[Docker + VS Code 实验](./lab3-docker.md)。
 
-### ① 环境准备
+## 前置条件
 
-`~/.profile`增加
+- 已安装并启动 Docker；
+- 已安装 Docker Compose；
+- Hadoop 集群能够正常运行。
 
-```bash
-export ZOOKEEPER_HOME=/usr/local/zookeeper
-export PATH=$PATH:$ZOOKEEPER_HOME/bin
-export HBASE_HOME=/usr/local/hbase
-export PATH=$PATH:$HBASE_HOME/bin
-```
+## 一、启动 Hadoop
 
----
-
-### ② 安装 ZooKeeper
-
-1. 解压 ZooKeeper：
-
-   ```bash
-   sudo tar -xzf apache-zookeeper-3.8.5-bin.tar.gz -C /usr/local/zookeeper
-   ```
-
-> [!note]
-> mv 是移动文件的命令，当文件被移动到原文件夹并且指定不同的名字，就完成了重命名操作
-
-2. 创建配置文件：
-
-   ```bash
-   cp $ZOOKEEPER_HOME/conf/zoo_sample.cfg $ZOOKEEPER_HOME/conf/zoo.cfg
-   ```
-
-   修改配置：
-
-   - `dataDir=/home/hadoop/zookeeper/data`
-   - `clientPort=2181`
-
-   ```bash
-   sudo mkdir -p /usr/local/zookeeper/data
-   ```
-
-3. 启动 ZooKeeper：
-
-   ```bash
-   zkServer.sh start
-   zkServer.sh status
-   ```
-
----
-
-### ③ 安装 HBase
-
-1. 解压 HBase：
-
-   ```bash
-   tar -xzf hbase-2.6.3-bin.tar.gz -C /usr/local/hbase
-   ```
-
-2. 配置 HBase：
-
-   编辑 `$HBASE_HOME/conf/hbase-site.xml`，添加最小配置：
-
-```xml
-<?xml version="1.0"?>
-<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
-<configuration>
-<!-- true是分布式模式，false是单机模式(HBase和Zk运行在同一个JVM) -->
-  <property>
-    <name>hbase.cluster.distributed</name>
-    <value>true</value>
-  </property>
-<!-- HBase的根目录，在HDFS下的/hbase -->
-  <property>
-    <name>hbase.rootdir</name>
-    <value>hdfs://localhost:9000/hbase</value>
-  </property>
-  <property>
-    <name>hbase.zookeeper.quorum</name>
-    <value>localhost</value>
-  </property>
-  <property>
-      <name>hbase.zookeeper.property.dataDir</name>
-      <value>/usr/local/zookeeper/data</value>
-  </property>
-  <property>
-      <name>hbase.zookeeper.property.clientPort</name>
-      <value>2181</value>
-  </property>
-  <property>
-    <name>hbase.unsafe.stream.capability.enforce</name>
-    <value>false</value>
-  </property>
-</configuration>
-```
-
-## 配置 HBase 环境变量
-
-1. 打开配置文件
+在项目根目录执行：
 
 ```bash
-vim $HBASE_HOME/conf/hbase-env.sh
+cd docker/hadoop
+docker compose up -d
+cd ../..
 ```
 
-2. 查找并设置以下内容
+确认 HDFS 至少有一个存活的 DataNode：
 
 ```bash
-export HBASE_MANAGES_ZK=false
-export JAVA_HOME=/usr/lib/jvm/jdk21
-export HBASE_CLASSPATH=/usr/local/hadoop/etc/hadoop
-export HBASE_DISABLE_HADOOP_CLASSPATH_LOOKUP="true"
+docker exec hadoop-namenode hdfs dfsadmin -report
 ```
 
-3. 保存并退出
-   在 `vim` 中输入
-
-```
-:wq
-```
-
-### ④ 启动 HBase
-
-1. 初始化 HBase 目录：
+## 二、构建并启动 HBase
 
 ```bash
-   hdfs dfs -mkdir -p /hbase
-   hdfs dfs -chown hadoop:hadoop /hbase
+cd docker/hbase
+docker compose up -d --build
 ```
 
-2. 启动 HBase：
+首次构建需要下载约 380 MB 的 HBase 安装包，请耐心等待。
 
-   ```bash
-   start-hbase.sh
-   ```
+本集群包含：
 
-3. 检查 HBase 状态：
+- ZooKeeper：`hbase-zookeeper:2181`；
+- HBase Master：`hbase:16000`；
+- HBase RegionServer：`hbase:16020`。
 
-   ```bash
-   hbase shell
-   ```
+HBase 使用以下 HDFS 地址：
 
-   在 shell 中输入：
+```text
+hdfs://namenode:8020/hbase
+```
 
-   ```bash
-   status
-   ```
+## 三、检查状态
 
-   若显示 `Master is running` 和 `RegionServers` 列表，则启动成功。
-
-查看 jps
-![](https://img.makis-life.cn/images/20251110181408594.png)
-
----
-
-### ⑤ 测试 HBase
-
-1. 创建表：
-
-   ```bash
-   create 'test', 'cf'
-   ```
-
-2. 插入数据：
-
-   ```bash
-   put 'test', 'row1', 'cf:col1', 'value1'
-   ```
-
-3. 查询数据：
-
-   ```bash
-   get 'test', 'row1'
-   ```
-
----
-
-### ⑥ 停止 HBase
+查看容器：
 
 ```bash
-stop-hbase.sh
+docker compose ps
 ```
+
+查看 HBase 日志：
+
+```bash
+docker compose logs -f hbase
+```
+
+进入 HBase Shell：
+
+```bash
+docker exec -it hbase hbase shell
+```
+
+执行：
+
+```ruby
+status
+```
+
+正常情况下应看到一个活动的 Master 和一个 RegionServer。
+
+## 四、基础测试
+
+在 HBase Shell 中执行：
+
+```ruby
+create 'mytable', 'cf1'
+put 'mytable', 'row1', 'cf1:name', 'Alice'
+put 'mytable', 'row2', 'cf1:name', 'Bob'
+scan 'mytable'
+```
+
+退出 Shell：
+
+```ruby
+exit
+```
+
+Web 管理页面：
+
+- HBase Master：<http://localhost:16010>
+- RegionServer：<http://localhost:16030>
+
+## 五、停止集群
+
+停止 HBase：
+
+```bash
+cd docker/hbase
+docker compose stop
+```
+
+再次启动：
+
+```bash
+docker compose start
+```
+
+需要删除 HBase 和 ZooKeeper 的容器时：
+
+```bash
+docker compose down
+```
+
+HBase 数据保存在 HDFS，ZooKeeper 数据保存在 `docker/hbase/data/`。不要在需要保留实验数据时删除这些目录。

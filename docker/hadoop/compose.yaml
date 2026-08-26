@@ -3,8 +3,9 @@
 services:
   # HDFS 主节点：管理文件系统命名空间和数据块元信息
   namenode:
-    # 使用本机已有的 Apache Hadoop 3.5.0 镜像
-    image: apache/hadoop:3.5.0
+    # 基于 Apache Hadoop 3.5.0，并将容器用户与宿主机 UID/GID 对齐
+    build: .
+    image: bigdata-hadoop:3.5.0
     # 固定容器名，方便使用 docker exec、docker logs 等命令
     container_name: hadoop-namenode
     # Hadoop 配置通过该主机名访问 NameNode
@@ -20,7 +21,7 @@ services:
       # 将 NameNode 元数据持久化到宿主机
       - ./data/namenode:/data
       # 挂载实验二源码，便于通过 VS Code 直接在容器中编辑
-      - ../../docs/lab2:/home/hadoop/lab2-java
+      - ../../docs/lab2/code:/home/hadoop/lab2/code
     ports:
       # NameNode Web 管理界面：http://localhost:9870
       - "9870:9870"
@@ -33,7 +34,8 @@ services:
 
   # HDFS 数据节点：实际存储文件数据块
   datanode:
-    image: apache/hadoop:3.5.0
+    build: .
+    image: bigdata-hadoop:3.5.0
     container_name: hadoop-datanode
     hostname: datanode
     # 启动 DataNode 前台进程
@@ -52,7 +54,8 @@ services:
 
   # YARN 主节点：负责集群资源分配和作业调度
   resourcemanager:
-    image: apache/hadoop:3.5.0
+    build: .
+    image: bigdata-hadoop:3.5.0
     container_name: hadoop-resourcemanager
     hostname: resourcemanager
     # 启动 YARN ResourceManager
@@ -68,7 +71,8 @@ services:
 
   # YARN 工作节点：提供计算资源并运行任务容器
   nodemanager:
-    image: apache/hadoop:3.5.0
+    build: .
+    image: bigdata-hadoop:3.5.0
     container_name: hadoop-nodemanager
     hostname: nodemanager
     # 启动 YARN NodeManager
