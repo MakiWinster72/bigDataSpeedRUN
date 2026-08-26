@@ -96,6 +96,7 @@ export default defineConfig(({ mode }) => {
         {
           text: "实验二：HDFS",
           items: [
+            { text: "Docker + VS Code 实验", link: "/lab2/lab2-docker" },
             { text: "HDFS Java", link: "/lab2/java" },
             { text: "HDFS Python", link: "/lab2/python" },
           ],

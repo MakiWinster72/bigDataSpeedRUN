@@ -2,6 +2,7 @@
 > 本教程演示如何通过 **Java 程序** 实现 Hadoop Shell 的常见文件操作，包括上传、下载、查看、删除、移动等。
 > 需确保 `hadoop`、`hdfs`、`javac` 和 `jar` 命令可用。只要 `hadoop` 已加入 `PATH`，通常不必额外设置 `HADOOP_HOME`。
 > [Hadoop伪分布式安装](../lab1/PseudoDistributed.md)
+> 或者，如果你用 [docker](./lab2-docker.md)，那太好了
 
 > 因为要写 java 程序，可以选择使用 [VSCode 远程登录](../other/vscodessh.md)，或者Ubuntu Desktop 的直接在虚拟机安装 VSCode，也可以 ssh 后尝试 Neovim！
 
