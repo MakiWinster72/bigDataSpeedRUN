@@ -5,7 +5,7 @@ photowall使用 Rust 和 React 构建照片墙应用。
 
 应用程序采用清晰的客户端-服务器架构，各层职责分明：
 
-![](https://img.makis-life.cn/images/20251205082649473.png?x-oss-process=style/yasuo)
+![](/images/overview/20251205082649473.png)
 
 ## 核心技术
 

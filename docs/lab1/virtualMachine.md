@@ -15,22 +15,22 @@
 ## VMWare
 
 1. 下载好ISO文件后，点击左上角的`文件`，新建一个虚拟机
-   ![Pasted image 20251209230644](https://img.makis-life.cn//images/20251210071449582.png?x-oss-process=style/yasuo)
+   ![Pasted image 20251209230644](/images/virtualMachine/20251210071449582.png)
 2. 选择典型安装
-   ![Pasted image 20251209230721](https://img.makis-life.cn//images/20251210071449583.png?x-oss-process=style/yasuo)
+   ![Pasted image 20251209230721](/images/virtualMachine/20251210071449583.png)
 3. 点击`浏览`，选中刚才下载好的ISO文件
-   ![Pasted image 20251209230803](https://img.makis-life.cn//images/20251210071449584.png?x-oss-process=style/yasuo)
+   ![Pasted image 20251209230803](/images/virtualMachine/20251210071449584.png)
 4. 填写信息
-   ![Pasted image 20251209230845](https://img.makis-life.cn//images/20251210071449585.png?x-oss-process=style/yasuo)
+   ![Pasted image 20251209230845](/images/virtualMachine/20251210071449585.png)
 5. 一直下一步到这，选择`自定义硬件`
-   ![Pasted image 20251209230920](https://img.makis-life.cn//images/20251210071449586.png?x-oss-process=style/yasuo)
+   ![Pasted image 20251209230920](/images/virtualMachine/20251210071449586.png)
 6. 网络改为桥接模式
 
 > 这一步为了让虚拟机有独立ip，后续需要通过ip进行通信。注意校园网似乎不支持桥接模式(没有DHCP)，如果发现选择了桥接模式后，虚拟机无法上网，可以让电脑连接手机热点，然后重启虚拟机
 
 <div id="network"></div>
 
-![Pasted image 20251209231010](https://img.makis-life.cn//images/20251210071449587.png?x-oss-process=style/yasuo)
+![Pasted image 20251209231010](/images/virtualMachine/20251210071449587.png)
 
 1. 点击关闭，然后完成
 
@@ -48,20 +48,20 @@
 ## VirtualBox
 
 1. 下载好ISO文件后，点击左上角的“新建”
-   ![](https://img.makis-life.cn/images/20251110181431330.png?x-oss-process=style/yasuo)
+   ![](/images/virtualMachine/20251110181431330.png)
 2. 填入虚拟机名字，例如`ubuntu` ，取消勾选`Proceed with Unattended Installation`
-   ![](https://img.makis-life.cn/images/20251110181431331.png?x-oss-process=style/yasuo)
+   ![](/images/virtualMachine/20251110181431331.png)
 3. 展开`Specify virtual hardware`,可以更改虚拟机性能
-   ![](https://img.makis-life.cn/images/20251110181431332.png?x-oss-process=style/yasuo)
+   ![](/images/virtualMachine/20251110181431332.png)
    建议保留默认设置即可，后续搭建集群要多开，不建议加大内存。
    点击完成。
 4. **先别启动虚拟机**，点击设置
-   ![](https://img.makis-life.cn/images/20251110181431333.png?x-oss-process=style/yasuo)
+   ![](/images/virtualMachine/20251110181431333.png)
 5. 在“网络”>“网卡1”>Attached to,更改为桥接网卡，英文为`Brige`模式。
 
 > 这一步为了让虚拟机有独立ip，后续需要通过ip进行通信。注意校园网似乎不支持桥接模式(没有DHCP)，如果发现选择了桥接模式后，虚拟机无法上网，可以让电脑连接手机热点，然后重启虚拟机
 
-![](https://img.makis-life.cn/images/20251110181431334.png?x-oss-process=style/yasuo)
+![](/images/virtualMachine/20251110181431334.png)
 
 点击确定，启动虚拟机。
 
@@ -83,10 +83,10 @@
 <div id="ubuntudesktop"></div>
 
 1. 点击try or install ubuntu
-   ![](https://img.makis-life.cn/images/20251110181431335.png?x-oss-process=style/yasuo)
+   ![](/images/virtualMachine/20251110181431335.png)
 
 2. 建议选英文
-   ![](https://img.makis-life.cn/images/20251110181431336.png?x-oss-process=style/yasuo)
+   ![](/images/virtualMachine/20251110181431336.png)
 
 > 强烈建议在使用 Linux 系统时默认使用英文作为首选语言，中文输入法可通过安装 fcitx5 或者 ibus 解决，其实我们也用不上输入法。
 
@@ -95,7 +95,7 @@
 > 如果你是非虚拟机安装，那么还是请注意每一步的意义，清楚每一步的后果。
 
 1. 设置名字和主机名、密码等
-   ![](https://img.makis-life.cn/images/20251110181431337.png?x-oss-process=style/yasuo)
+   ![](/images/virtualMachine/20251110181431337.png)
    > 密码建议非常使用弱小的密码，因为后续我们将会一遍又一遍地输入，你也不想每次都输入大小写字母数字+特殊符号的密码吧...
 
 下一步，选择时区后点击安装即可。
@@ -117,42 +117,42 @@ sudo apt install -y wget curl vim zip unzip tar openssh-server htop lsof net-too
 
 1. 选择 `Try or install ubuntu`
 2. 建议选英文
-   ![](https://img.makis-life.cn/images/20251110181431338.png?x-oss-process=style/yasuo)
+   ![](/images/virtualMachine/20251110181431338.png)
 
 > 同学，你都敢挑战使用 Server 了，这点英语对你来说小case
 
 1. 然后一直`Enter`
 2. 通过`Tab`切换选择，安装 minimized
-   ![](https://img.makis-life.cn/images/20251110181431339.png?x-oss-process=style/yasuo)
+   ![](/images/virtualMachine/20251110181431339.png)
 3. 下一步是网络配置，这一步确保之前选择了[桥接](#network)模式，会发现已经自动帮我们配置好了新的IP。
 
-   ![](https://img.makis-life.cn/images/20251110181431340.png?x-oss-process=style/yasuo)
+   ![](/images/virtualMachine/20251110181431340.png)
 
    > 也可手动分配ip,例如 namenode 是 192.168.1.200/24, dn1 是 201, dn2 是 202, 配置好静态 IP 很方便后续集群搭建。
    > 手动分配 ip 要讲的东西就多了，如果已经上了《计算机网络》就还好，没上的话可以自己上网学习下。
 
 4. 一直下一步，会到选择镜像(mirror)配置，会自动选择镜像站
-   ![](https://img.makis-life.cn/images/20251110181431341.png?x-oss-process=style/yasuo)
+   ![](/images/virtualMachine/20251110181431341.png)
 5. 存储配置也是默认即可
-   ![](https://img.makis-life.cn/images/20251110181431342.png?x-oss-process=style/yasuo)
+   ![](/images/virtualMachine/20251110181431342.png)
 
 一直下一步，在最后选择`Continue`继续即可。
 
 1. 配置用户名、主机名以及密码
-   ![](https://img.makis-life.cn/images/20251110181431343.png?x-oss-process=style/yasuo)
+   ![](/images/virtualMachine/20251110181431343.png)
 
 > 密码建议可以使用弱密码，因为后续我们将会<u>一遍又一遍地输入</u>，你也不想每次都输入*大小写字母数字+特殊符号*的密码吧...
 
-1. 一直下一步，选择安装 openssh-server ![](https://img.makis-life.cn/images/20251110181431344.png?x-oss-process=style/yasuo)
+1. 一直下一步，选择安装 openssh-server ![](/images/virtualMachine/20251110181431344.png)
 
    > 忘记勾选也没事，后续 `sudo apt install openssh-server` 就可以了
 
 2. 这一步是问你是否要预装一些服务器应用，我们用不上，后续需要使用也可以手动安装，这一步选择`Done`就开始安装系统了
-   ![](https://img.makis-life.cn/images/20251110181431345.png?x-oss-process=style/yasuo)
+   ![](/images/virtualMachine/20251110181431345.png)
 3. 等待一会后，选择`Reboot Now`，一会会提示你拔出安装媒介，不必操作按Enter，随后即可进入全新的Ubuntu Server
-   ![](https://img.makis-life.cn/images/20251110181431346.png?x-oss-process=style/yasuo)
+   ![](/images/virtualMachine/20251110181431346.png)
 4. 输入用户名以及密码即可登录进入系统
-   ![](https://img.makis-life.cn/images/20251110181431347.png?x-oss-process=style/yasuo)
+   ![](/images/virtualMachine/20251110181431347.png)
 
 ### 设置时区
 

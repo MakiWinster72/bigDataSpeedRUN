@@ -120,7 +120,7 @@ hadoop jar $HADOOP_HOME/share/hadoop/tools/lib/hadoop-streaming-*.jar \
 ```
 
 - 结果查看：`hdfs dfs -cat /user/hadoop/output/merge_dedup/part-*`
-  ![](https://img.makis-life.cn/images/20251210050727832.png?x-oss-process=style/yasuo)
+  ![](/images/lab5/20251210050727832.png)
 
 ---
 
@@ -265,7 +265,7 @@ hadoop jar $HADOOP_HOME/share/hadoop/tools/lib/hadoop-streaming-*.jar \
 ```
 
 - 结果查看：`hdfs dfs -cat /user/hadoop/output/sort_rank/part-*`
-  ![](https://img.makis-life.cn/images/20251210050637608.png?x-oss-process=style/yasuo)
+  ![](/images/lab5/20251210050637608.png)
 
 ---
 
@@ -442,4 +442,4 @@ hadoop jar $HADOOP_HOME/share/hadoop/tools/lib/hadoop-streaming-*.jar \
 ```
 
 - 结果查看：`hdfs dfs -cat /user/maki/output/grandparent/part-*`
-  ![](https://img.makis-life.cn/images/20251210050637609.png?x-oss-process=style/yasuo)
+  ![](/images/lab5/20251210050637609.png)

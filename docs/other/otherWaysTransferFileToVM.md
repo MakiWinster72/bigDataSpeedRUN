@@ -6,7 +6,7 @@
 
 安装好后，在上方:
 
-![](https://img.makis-life.cn/imagesNEW/20260709115545423.png?x-oss-process=style/yasuo)
+![](/images/otherWaysTransferFileToVM/20260709115545423.png)
 
 Host: 虚拟机ip
 username: 用户名
@@ -33,10 +33,10 @@ enable 表示开机自启，--now 表示现在就启动
 > 巨好用，局域网屡试不爽的方案
 
 按下 `Win+R`，输入 cmd，回车
-![](https://img.makis-life.cn/images/20251110181534127.png?x-oss-process=style/yasuo)
+![](/images/otherWaysTransferFileToVM/20251110181534127.png)
 
 复制要共享的文件夹的路径，在 cmd 中输入`cd 路径`，回车
-![](https://img.makis-life.cn/images/20251110181534128.png?x-oss-process=style/yasuo)
+![](/images/otherWaysTransferFileToVM/20251110181534128.png)
 
 > 注意路径是否有空格，比如有同学的 Windows 用户名有空格，或者最后文件夹是 shared folder 等，路径需要用**双引号**括起来。
 
@@ -47,14 +47,14 @@ python -m http.server -p 8000  # 8000 是端口，可以手动指定端口
 ```
 
 出现下图情况就是 Python 未安装，或者环境变量没配置好，请安装 Python 。
-![](https://img.makis-life.cn/images/20251110181534129.png?x-oss-process=style/yasuo)
+![](/images/otherWaysTransferFileToVM/20251110181534129.png)
 
 > 访问 [Python](https://www.python.org/downloads/windows/), 下载 msi package就可以，安装的时候记得勾选类似 “add to path” 的选项
 
 #### 获取 windows IP 地址
 
 在 cmd 中输入`ipconfig`即可查看 ipv4 地址。
-![](https://img.makis-life.cn/images/20251110181534130.png?x-oss-process=style/yasuo)
+![](/images/otherWaysTransferFileToVM/20251110181534130.png)
 记住图中 ipv4 地址，常见 192 或 172 开头。
 
 在虚拟机中，打开浏览器，一般默认安装了 Firefox。

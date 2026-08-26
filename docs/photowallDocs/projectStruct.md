@@ -2,7 +2,7 @@
 
 ## 架构概述
 
-![](https://img.makis-life.cn/images/20251205082656471.png?x-oss-process=style/yasuo)
+![](/images/projectStruct/20251205082656471.png)
 
 ## 目录结构
 
@@ -82,7 +82,7 @@ frontend/
 
 ## 数据流架构
 
-![](https://img.makis-life.cn/images/20251205082656472.png?x-oss-process=style/yasuo)
+![](/images/projectStruct/20251205082656472.png)
 
 ## 配置文件
 

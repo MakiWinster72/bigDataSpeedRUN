@@ -176,7 +176,7 @@ hadoop jar merge-dedup.jar MergeDriver /user/hadoop/merge_input /user/hadoop/out
 hdfs dfs -cat /user/hadoop/output/merge_dedup/part-*
 ```
 
-![](https://img.makis-life.cn/images/20251210050727832.png?x-oss-process=style/yasuo)
+![](/images/lab5/20251210050727832.png)
 
 说明与注意事项：
 
@@ -368,7 +368,7 @@ hadoop jar sort-rank.jar SortDriver /user/hadoop/sort_input /user/hadoop/output/
 hdfs dfs -cat /user/hadoop/output/sort_rank/part-*
 ```
 
-![](https://img.makis-life.cn/images/20251210050637608.png?x-oss-process=style/yasuo)
+![](/images/lab5/20251210050637608.png)
 
 ---
 
@@ -552,4 +552,4 @@ hadoop jar gp-extract.jar org.example.GPDriver /user/hadoop/gp_input /user/hadoo
 hdfs dfs -cat /user/hadoop/output/grandparent/part-*
 ```
 
-![](https://img.makis-life.cn/images/20251210050637609.png?x-oss-process=style/yasuo)
+![](/images/lab5/20251210050637609.png)

@@ -46,7 +46,7 @@ docker compose ps
 - `hadoop-resourcemanager`
 - `hadoop-nodemanager`
 
-![Hadoop 容器运行状态](https://img.makis-life.cn/imagesNEW/20260826165439695.png?x-oss-process=style/yasuo)
+![Hadoop 容器运行状态](/images/lab2-docker/20260826165439695.png)
 
 检查 HDFS 是否识别到 DataNode：
 
@@ -56,7 +56,7 @@ docker exec hadoop-namenode hdfs dfsadmin -report
 
 输出中出现 `Live datanodes (1)` 表示 HDFS 集群可以正常使用。
 
-![HDFS DataNode 状态](https://img.makis-life.cn/imagesNEW/20260826165610837.png?x-oss-process=style/yasuo)
+![HDFS DataNode 状态](/images/lab2-docker/20260826165610837.png)
 
 ## 二、使用 VS Code 连接容器
 
@@ -70,7 +70,7 @@ docker exec hadoop-namenode hdfs dfsadmin -report
 /home/hadoop/lab2/code
 ```
 
-![](https://img.makis-life.cn/imagesNEW/20260826171055033.png?x-oss-process=style/yasuo)
+![](/images/lab2-docker/20260826171055033.png)
 
 打开 VS Code 集成终端，检查 Java 和 Hadoop 环境：
 
@@ -94,7 +94,7 @@ hdfs://namenode:8020
 
 如果右下角有提示安装插件，那么安装就好：
 
-![](https://img.makis-life.cn/imagesNEW/20260826171652818.png?x-oss-process=style/yasuo)
+![](/images/lab2-docker/20260826171652818.png)
 
 如果你错过了这个提示，也可以按 Ctrl + Shift + x 进入扩展市场，搜索插件安装。
 
