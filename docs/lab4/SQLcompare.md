@@ -9,7 +9,7 @@
 # 1️⃣ MySQL
 
 > [!note]
-> Ubuntu 20.04 起默认用 MariaDB, 因为它开源社区主导、维护活跃且与 MySQL 兼容。MySQL 和 MariaDB 功能、命令和配置基本兼容，本质相似。
+> 本实验使用 Ubuntu 26.04 自带的 MySQL 8.4（`mysql-server`）。若提示找不到包，先启用 universe 仓库：`sudo add-apt-repository universe`。
 
 ### 实验要求
 
@@ -38,22 +38,22 @@
 
 ---
 
-### ① 安装 MySQL / MariaDB
+### ① 安装 MySQL
 
 ```bash
 sudo apt update
-sudo apt install mariadb-server libmariadb-java -y
-sudo systemctl start mariadb
-sudo systemctl enable mariadb // 开机自启
-# sudo mysql_secure_installation 或直接sudo mariadb以root登录
+sudo apt install mysql-server libmysql-java -y
+sudo systemctl start mysql
+sudo systemctl enable mysql // 开机自启
+# sudo mysql_secure_installation 或直接sudo mysql以root登录
 ```
 
-> 或参考[InstallMysqlInUbuntu(mariadb)](<InstallMysqlInUbuntu(mariadb).md>)获得更完整安装过程
+> 或参考[InstallMysqlInUbuntu](InstallMysqlInUbuntu.md)获得更完整安装过程
 
 ### ② 登录 MySQL
 
 ```bash
-sudo mariadb
+sudo mysql
 ```
 
 ### ③ 创建数据库和表格
@@ -108,9 +108,9 @@ import java.sql.*;
 
 public class MysqlStudent {
     public static void main(String[] args) throws Exception {
-        Class.forName("org.mariadb.jdbc.Driver");
+        Class.forName("com.mysql.cj.jdbc.Driver");
         Connection conn = DriverManager.getConnection(
-            "jdbc:mariadb://localhost:3306/(DATABASE 名字)?useSSL=false&serverTimezone=UTC",
+            "jdbc:mysql://localhost:3306/(DATABASE 名字)?useSSL=false&serverTimezone=UTC",
             "root", "StrongPassword"); // 用户以及密码
         Statement stmt = conn.createStatement();
 
@@ -132,7 +132,7 @@ public class MysqlStudent {
 
 ① **导入 JDBC**：`import java.sql.*;` 导入了 JDBC 所需的所有类，包括 `Connection`、`Statement`、`ResultSet`。
 
-② **加载驱动**：`Class.forName("org.mariadb.jdbc.Driver");` 用于动态加载 MariaDB JDBC 驱动。
+② **加载驱动**：`Class.forName("com.mysql.cj.jdbc.Driver");` 用于动态加载 MySQL JDBC 驱动。
 
 ③ **建立连接**：`DriverManager.getConnection(...)` 返回数据库连接对象。URL 指向本地数据库 `school`，包含时区和 SSL 设置。
 
@@ -147,8 +147,8 @@ public class MysqlStudent {
 3. 编译运行：
 
 ```bash
-javac -cp /usr/share/java/mariadb-java-client.jar MysqlStudent.java
-java -cp .:/usr/share/java/mariadb-java-client.jar MysqlStudent
+javac -cp /usr/share/java/mysql-connector-java.jar MysqlStudent.java
+java -cp .:/usr/share/java/mysql-connector-java.jar MysqlStudent
 ```
 
 ---

@@ -40,7 +40,7 @@
 ② 购买 RDS 实例，并进行管理。  
 ③ 在该实例上新建数据库 _mysql_。
 
-请前往[freeRDS](../other/freeRDS.md)获取 RDS 试用，或[InstallMysqlInUbuntu(mariadb)](<InstallMysqlInUbuntu(mariadb).md>)在实验一获取的 ECS 服务器上自行安装 Mysql，创建远程用户进行连接。
+请前往[freeRDS](../other/freeRDS.md)获取 RDS 试用，或[InstallMysqlInUbuntu](InstallMysqlInUbuntu.md)在实验一获取的 ECS 服务器上自行安装 Mysql，创建远程用户进行连接。
 
 > 实验要求创建 mysql，但 DATABASE mysql 是预装就有的，用于存放用户数据，所以我们换一个名字。
 
@@ -59,7 +59,7 @@
 连接命令
 
 ```
-mariadb -h 数据库地址 -P 3306 -u 用户名 -p --ssl=0
+mysql -h 数据库地址 -P 3306 -u 用户名 -p --ssl-mode=DISABLED
 ```
 
 ![](/images/RDS/20251110181229410.png)
@@ -146,12 +146,6 @@ SELECT * FROM user;
 - 登录本地 MySQL
 
 ```bash
-mariadb -u root -p
-```
-
-Ubuntu 20.04 或更早
-
-```bash
 mysql -u root -p
 ```
 
@@ -225,22 +219,22 @@ server-id = 1
 >
 > 兼容 RDS 复制要求
 >
-> Amazon RDS 复制或者使用 mysqldump --master-data 时，推荐 binlog_format 为 ROW，否则可能在某些场景下无法使用 GTID 或导致复制失败。
+> Amazon RDS 复制或者使用 mysqldump --source-data 时，推荐 binlog_format 为 ROW，否则可能在某些场景下无法使用 GTID 或导致复制失败。
 >
 > 避免丢失或错误迁移数据
 >
 > ROW 模式记录了完整的行变更信息，即使表中有触发器（trigger）、默认值等复杂逻辑，也能正确迁移。
 
-- 重新启动 MariaDB 服务
+- 重新启动 MySQL 服务
 
 ```bash
-sudo systemctl restart mariadb.service
+sudo systemctl restart mysql.service
 ```
 
 - 检查配置是否生效
 
 ```bash
-mariadb -u 用户名 -p密码 -e "SHOW VARIABLES LIKE 'binlog_format';"
+mysql -u 用户名 -p密码 -e "SHOW VARIABLES LIKE 'binlog_format';"
 ```
 
 ![](/images/RDS/20251110181229422.png)
@@ -248,11 +242,11 @@ mariadb -u 用户名 -p密码 -e "SHOW VARIABLES LIKE 'binlog_format';"
 - 导出本地数据库
 
 ```bash
-mariadb-dump -u 用户名 -p密码 --databases mydb --routines --triggers --single-transaction --master-data=2 > 文件名.sql
+mysqldump -u 用户名 -p密码 --databases mydb --routines --triggers --single-transaction --source-data=2 > 文件名.sql
 ```
 
 > [!note] 参数解析
-> -u 用户名：登录 MariaDB 的用户名
+> -u 用户名：登录 MySQL 的用户名
 >
 > -p 密码：密码 (紧贴着会直接写入密码，若不紧贴则要求输入密码)
 >
@@ -264,14 +258,14 @@ mariadb-dump -u 用户名 -p密码 --databases mydb --routines --triggers --sing
 >
 > --single-transaction：使用事务一致性快照导出 InnoDB 表
 >
-> --master-data=2：记录二进制日志位点（注释形式）
+> --source-data=2：记录二进制日志位点（注释形式）
 
 ![](/images/RDS/20251205082703132.png)
 
 - 导入到 RDS
 
 ```bash
-mariadb -h RDS地址 -u 用户名 -p --ssl=0 < 备份的sql文件
+mysql -h RDS地址 -u 用户名 -p --ssl-mode=DISABLED < 备份的sql文件
 ```
 
 ![](/images/RDS/20251110181229425.png)
@@ -279,7 +273,7 @@ mariadb -h RDS地址 -u 用户名 -p --ssl=0 < 备份的sql文件
 - 连接 RDS 并查询
 
 ```bash
-mariadb -h RDS地址 -u 用户名 -p --ssl=0
+mysql -h RDS地址 -u 用户名 -p --ssl-mode=DISABLED
 ```
 
 ```sql

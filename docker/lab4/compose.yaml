@@ -1,0 +1,61 @@
+# 实验四数据库环境：MySQL 8.4 + Redis 7.4 + MongoDB 8.0
+# 覆盖 RDS for MySQL 实验与 SQL 对比实验（HBase 复用 docker/hbase）
+services:
+  # MySQL：RDS 实验的本地替代，也是 SQL 对比实验的关系型数据库
+  mysql:
+    # 官方 MySQL 8.4 LTS 镜像
+    image: mysql:8.4
+    container_name: lab4-mysql
+    hostname: mysql
+    environment:
+      # root 密码，可自行修改
+      MYSQL_ROOT_PASSWORD: root
+      # 容器启动时自动创建的数据库
+      MYSQL_DATABASE: mydb
+      # 容器启动时自动创建的用户（远程/容器外连接使用）
+      MYSQL_USER: user
+      MYSQL_PASSWORD: password
+    command:
+      # 允许从任意地址连接，容器外（宿主机/VS Code）才能连上
+      - --bind-address=0.0.0.0
+    volumes:
+      # 数据持久化到宿主机
+      - ./data/mysql:/var/lib/mysql
+    ports:
+      # 宿主机 3306 映射到容器 3306
+      - "3306:3306"
+    networks: [lab4]
+    restart: unless-stopped
+
+  # Redis：SQL 对比实验的键值型数据库
+  redis:
+    image: redis:7.4
+    container_name: lab4-redis
+    hostname: redis
+    command:
+      # 开启 AOF 持久化，容器重启后数据不丢
+      - redis-server
+      - --appendonly
+      - "yes"
+    volumes:
+      - ./data/redis:/data
+    ports:
+      - "6379:6379"
+    networks: [lab4]
+    restart: unless-stopped
+
+  # MongoDB：SQL 对比实验的文档型数据库
+  mongodb:
+    image: mongo:8.0
+    container_name: lab4-mongodb
+    hostname: mongodb
+    volumes:
+      - ./data/mongodb:/data/db
+    ports:
+      - "27017:27017"
+    networks: [lab4]
+    restart: unless-stopped
+
+networks:
+  lab4:
+    name: lab4-network

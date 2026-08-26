@@ -90,7 +90,6 @@ export default defineConfig(({ mode }) => {
             { text: "虚拟机配置", link: "/lab1/virtualMachine" },
             { text: "Hadoop 安装", link: "/lab1/hadoopInstall" },
             { text: "伪分布式模式", link: "/lab1/PseudoDistributed" },
-            { text: "完全分布式", link: "/lab1/Cluster" },
           ],
         },
         {
@@ -98,7 +97,6 @@ export default defineConfig(({ mode }) => {
           items: [
             { text: "Docker + VS Code 实验", link: "/lab2/lab2-docker" },
             { text: "HDFS Java", link: "/lab2/java" },
-            { text: "HDFS Python", link: "/lab2/python" },
           ],
         },
         {
@@ -112,8 +110,10 @@ export default defineConfig(({ mode }) => {
         {
           text: "实验四：数据库与 NoSQL",
           items: [
+            { text: "Docker + VS Code 实验", link: "/lab4/lab4-docker" },
             { text: "RDS for MySQL", link: "/lab4/RDS" },
             { text: "SQL 对比", link: "/lab4/SQLcompare" },
+            { text: "Ubuntu 安装 MySQL", link: "/lab4/InstallMysqlInUbuntu" },
           ],
         },
         {
@@ -133,7 +133,6 @@ export default defineConfig(({ mode }) => {
             { text: "实验前基础知识", link: "/other/preKnowages" },
             { text: "资源下载", link: "/resources" },
             { text: "sh脚本一键安装", link: "/other/shell" },
-            { text: "共享文件夹", link: "/lab1/sharedFolder" },
             {
               text: "更多文件传输方式",
               link: "/other/otherWaysTransferFileToVM",
