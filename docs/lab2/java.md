@@ -3,6 +3,8 @@
 > 需确保 `hadoop`、`hdfs`、`javac` 和 `jar` 命令可用。只要 `hadoop` 已加入 `PATH`，通常不必额外设置 `HADOOP_HOME`。
 > [Hadoop伪分布式安装](../lab1/PseudoDistributed.md)
 > 或者，如果你用 [docker](./lab2-docker.md)，那太好了
+>
+> 本实验的独立 Java 源文件位于 `docs/lab2/code/`。
 
 > 因为要写 java 程序，可以选择使用 [VSCode 远程登录](../other/vscodessh.md)，或者Ubuntu Desktop 的直接在虚拟机安装 VSCode，也可以 ssh 后尝试 Neovim！
 
@@ -14,13 +16,13 @@
 vim UploadFileHDFS.java
 ```
 
-2. 使用 `javac` 并显式加入 Hadoop 依赖
+1. 使用 `javac` 并显式加入 Hadoop 依赖
 
 ```bash
 javac -cp $(hadoop classpath) *.java
 ```
 
-3. 打包为 JAR 文件
+1. 打包为 JAR 文件
 
 ```bash
 jar -cvf 程序名.jar 类名.class
@@ -28,7 +30,7 @@ jar -cvf 程序名.jar 类名.class
 
 > 也可以不打包，直接运行：`java -cp ".:$(hadoop classpath)" 类名 参数1 参数2...`。Linux/macOS 的 classpath 分隔符是 `:`；Windows 是 `;`。
 
-4. 运行示例
+1. 运行示例
 
 ```bash
 hadoop jar 程序名.jar 类名 参数1 参数2...

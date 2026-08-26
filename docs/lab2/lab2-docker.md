@@ -67,7 +67,7 @@ docker exec hadoop-namenode hdfs dfsadmin -report
 5. 连接成功后，选择“打开文件夹”，输入：
 
 ```text
-/home/hadoop/lab2-java
+/home/hadoop/lab2/code
 ```
 
 ![](https://img.makis-life.cn/imagesNEW/20260826171055033.png?x-oss-process=style/yasuo)
@@ -98,10 +98,10 @@ hdfs://namenode:8020
 
 如果你错过了这个提示，也可以按 Ctrl + Shift + x 进入扩展市场，搜索插件安装。
 
-实验代码位于 `/home/hadoop/lab2-java/`：
+实验代码位于 `/home/hadoop/lab2/code/`：
 
 ```bash
-cd /home/hadoop/lab2-java
+cd /home/hadoop/lab2/code
 ls *.java
 ```
 
@@ -316,7 +316,7 @@ hdfs dfs -rm -r -f /lab2-docker
 
 ```bash
 rm -rf /tmp/lab2-data
-cd /home/hadoop/lab2-java
+cd /home/hadoop/lab2/code
 rm -f *.class lab2-hdfs.jar
 ```
 
