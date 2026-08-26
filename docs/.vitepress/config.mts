@@ -104,9 +104,9 @@ export default defineConfig(({ mode }) => {
         {
           text: "实验三：HBase",
           items: [
-            { text: "HBase 安装", link: "/lab3/hbaseInstall" },
+            { text: "Docker + VS Code 实验", link: "/lab3/lab3-docker" },
+            { text: "HBase 环境", link: "/lab3/hbaseInstall" },
             { text: "HBase Java", link: "/lab3/java" },
-            { text: "HBase Python", link: "/lab3/python" },
           ],
         },
         {
