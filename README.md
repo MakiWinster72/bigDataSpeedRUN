@@ -37,37 +37,43 @@ npm run docs:dev
 
 访问 `http://localhost:5173` 查看完整文档。
 
-## 实验内容
+## 实验流程概览
 
-### 1. 实验一：虚拟机环境
+### 1. 环境准备
 
-- **虚拟机配置**：安装 Ubuntu 系统，配置网络和共享文件夹
-- **Hadoop 安装**：Java、SSH 等必要工具安装
-- **伪分布式模式**：单节点 Hadoop 环境搭建
+主机类型选择：虚拟机、云服务器、WSL（Windows Subsystem for Linux）
 
-### 2. 实验二：HDFS
+> 各有好处，但最建议使用虚拟机
+> 使用虚拟机进行实验完全免费，并且可以随时对虚拟机进行快照，随时恢复。即使没看懂乱搞搞崩了，也随时可以重新新建一个。
+> 云服务器有免费试用和教育试用，但是设备配置太低(免费服务器多为2核2G服务器)，并且有流量问题（公网流量），还需要自己会配置安全组等。
+> 云服务器一般同学只能拿到一台，虚拟机基本上能多开2/3台都可以。
 
-- **Docker + VS Code 实验**：容器化快速上手
-- **HDFS Java**：文件系统基本操作与 API 使用
+**文件传输**：掌握主机和虚拟机间多种文件传输方式
 
-### 3. 实验三：HBase
+> 为方便较为进阶的同学的实验，添加了 Docker 的配置，会 docker 的同学直接一键配置就可以！
 
-- **Docker + VS Code 实验**：容器化快速上手
-- **HBase 环境**：在 Hadoop 基础上安装 HBase
-- **HBase Java**：表操作与 API 使用
+### 2. HDFS 实验
 
-### 4. 实验四：数据库与 NoSQL
+**伪分布式模式**：单节点 Hadoop 环境搭建
+**完全分布式**：多节点 Hadoop 集群配置
+**HDFS 操作**：文件系统基本命令和使用
 
-- **RDS for MySQL**：云数据库的使用
-- **SQL 对比**：传统 SQL 与 NoSQL 的使用对比
-- **Ubuntu 安装 MySQL**：本地安装教程
+### 3. HBase 实验
 
-### 5. 实验五：MapReduce
+**HBase 安装**：在 Hadoop 基础上安装 HBase
+**Shell 操作**：HBase 基本命令和表操作
 
-- **MapReduce Python**：Python 实现
-- **MapReduce Java**：Java 实现
+### 4. 数据库实验
 
-### 6. 集群搭建实验报告
+**云数据库**：RDS for MySQL 的使用
+**SQL 对比**：传统 SQL 与 NoSQL 的使用对比
+
+### 5. MapReduce
+
+**编程模型**：Map 和 Reduce 函数编写
+**案例实践**：词频统计、数据分析等
+
+### 6. 期末集群搭建
 
 完全分布式集群（Hadoop / HBase / Hive / Spark 等）的搭建记录。
 
