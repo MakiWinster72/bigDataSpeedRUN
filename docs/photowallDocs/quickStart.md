@@ -2,12 +2,12 @@
 
 开始之前，请确保已安装以下必备组件：
 
-| 组件      | 最低版本   | 安装链接                                |
+| 组件 | 最低版本 | 安装链接 |
 | ------- | ------ | ----------------------------------- |
-| Rust    | 1.70+  | [rustup.rs](https://rustup.rs/)     |
-| Node.js | 18+    | [nodejs.org](https://nodejs.org/)   |
-| MySQL   | 8.0+   | [mysql.com](https://www.mysql.com/) |
-| Git     | latest | [git-scm.com](https://git-scm.com/) |
+| Rust | 1.70+ | [rustup.rs](https://rustup.rs/) |
+| Node.js | 18+ | [nodejs.org](https://nodejs.org/) |
+| MySQL | 8.0+ | [mysql.com](https://www.mysql.com/) |
+| Git | latest | [git-scm.com](https://git-scm.com/) |
 
 ## 安装
 
@@ -86,9 +86,9 @@ npm run dev
 
 应用程序可通过以下地址访问：
 
--   前端：[http://localhost:5173](http://localhost:5173/)
--   后端 API：[http://localhost:8080](http://localhost:8080/)
--   上传目录：[http://localhost:8080/uploads](http://localhost:8080/uploads)
+- 前端：`http://localhost:5173/`
+- 后端 API：`http://localhost:8080/`
+- 上传目录：`http://localhost:8080/uploads`
 
 ### 生产构建
 
@@ -100,6 +100,7 @@ cargo build --release
 ```
 
 **构建前端：**
+
 ```bash
 cd frontend
 npm run build
@@ -107,5 +108,5 @@ npm run build
 
 生产就绪文件将位于：
 
--   后端：`backend/target/release/backend`
--   前端：`frontend/dist`
+- 后端：`backend/target/release/backend`
+- 前端：`frontend/dist`

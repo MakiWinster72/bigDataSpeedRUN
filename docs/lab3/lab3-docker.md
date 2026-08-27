@@ -161,6 +161,6 @@ docker compose stop
 
 管理页面：
 
-- HBase Master：<http://localhost:16010>
-- HBase RegionServer：<http://localhost:16030>
-- Hadoop NameNode：<http://localhost:9870>
+- HBase Master：`http://localhost:16010`
+- HBase RegionServer：`http://localhost:16030`
+- Hadoop NameNode：`http://localhost:9870`

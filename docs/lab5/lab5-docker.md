@@ -83,7 +83,7 @@ hadoop jar lab5-mapreduce.jar SortDriver 输入目录 输出目录
 hadoop jar lab5-mapreduce.jar GPDriver 输入目录 输出目录
 ```
 
-提交作业后可以查看 YARN 页面：<http://localhost:8088>。
+提交作业后可以查看 YARN 页面：`http://localhost:8088`。
 
 查看 HDFS 输出：
 
@@ -117,7 +117,7 @@ docker compose start
 
 管理页面：
 
-- NameNode：<http://localhost:9870>
-- DataNode：<http://localhost:9864>
-- ResourceManager：<http://localhost:8088>
-- NodeManager：<http://localhost:8042>
+- NameNode：`http://localhost:9870`
+- DataNode：`http://localhost:9864`
+- ResourceManager：`http://localhost:8088`
+- NodeManager：`http://localhost:8042`

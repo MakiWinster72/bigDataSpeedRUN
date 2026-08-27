@@ -334,7 +334,7 @@ docker compose start
 
 Hadoop 管理页面：
 
-- NameNode：<http://localhost:9870>
-- DataNode：<http://localhost:9864>
-- ResourceManager：<http://localhost:8088>
-- NodeManager：<http://localhost:8042>
+- NameNode：`http://localhost:9870`
+- DataNode：`http://localhost:9864`
+- ResourceManager：`http://localhost:8088`
+- NodeManager：`http://localhost:8042`

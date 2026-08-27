@@ -94,8 +94,8 @@ exit
 
 Web 管理页面：
 
-- HBase Master：<http://localhost:16010>
-- RegionServer：<http://localhost:16030>
+- HBase Master：`http://localhost:16010`
+- RegionServer：`http://localhost:16030`
 
 ## 五、停止集群
 
