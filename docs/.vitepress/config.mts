@@ -66,7 +66,7 @@ export default defineConfig(({ mode }) => {
     title: "大数据技术原理",
     description: "Hadoop · HDFS · HBase · DataBase · MapReduce",
     base: "/bigdata/",
-    ignoreDeadLinks: true,
+    ignoreDeadLinks: false,
 
     themeConfig: {
       siteTitle: "大数据技术原理",
@@ -136,6 +136,9 @@ export default defineConfig(({ mode }) => {
               text: "向Linux主机传输文件",
               link: "/other/otherWaysTransferFileToVM",
             },
+            { text: "VS Code 远程连接", link: "/other/vscodessh" },
+            { text: "开启 SSH", link: "/other/enableSSH" },
+            { text: "允许 Root 登录", link: "/other/allowRootLogin" },
             { text: "资源下载", link: "/resources" },
             { text: "试用ECS", link: "/other/freeECS" },
             { text: "试用RDS", link: "/other/freeRDS" },
