@@ -53,26 +53,38 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
+/**
+ * 上传本地文件到 HDFS；目标已存在时可覆盖或追加。
+ *
+ * 用法：UploadFileHDFS <本地文件> <HDFS目标路径> <true=追加|false=覆盖>
+ * 对应 shell 命令：hdfs dfs -put -f 本地文件 目标路径 / hdfs dfs -appendToFile 本地文件 目标路径
+ */
 public class UploadFileHDFS {
     public static void main(String[] args) throws IOException {
-        String localPath = args[0];
-        String hdfsPath = args[1];
-        boolean append = Boolean.parseBoolean(args[2]);
+        // 解析命令行参数
+        String localPath = args[0];  // 本地源文件
+        String hdfsPath = args[1];   // HDFS 目标路径
+        boolean append = Boolean.parseBoolean(args[2]); // 目标已存在时是否追加
 
+        // 获取 HDFS 文件系统客户端
         Configuration conf = new Configuration();
         FileSystem fs = FileSystem.get(conf);
         Path hPath = new Path(hdfsPath);
 
         if (fs.exists(hPath)) {
+            // 目标已存在
             if (append) {
+                // 追加模式：读本地内容，写入 HDFS 文件末尾
                 FSDataOutputStream out = fs.append(hPath);
                 byte[] content = Files.readAllBytes(Paths.get(localPath));
                 out.write(content);
                 out.close();
             } else {
+                // 覆盖模式：copyFromLocalFile 的第二个参数 true 表示允许覆盖
                 fs.copyFromLocalFile(false, true, new Path(localPath), hPath);
             }
         } else {
+            // 目标不存在：直接上传
             fs.copyFromLocalFile(new Path(localPath), hPath);
         }
         fs.close();
@@ -112,22 +124,32 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
+/**
+ * 将 HDFS 文件下载到本地；若本地文件已存在，自动改用 _new、_new2 等名称，避免覆盖。
+ *
+ * 用法：DownloadFileHDFS <HDFS文件> <本地文件>
+ * 对应 shell 命令：hdfs dfs -get HDFS文件路径 本地路径
+ */
 public class DownloadFileHDFS {
     public static void main(String[] args) throws IOException {
-        String hdfsFile = args[0];
-        String localFile = args[1];
+        // 解析命令行参数
+        String hdfsFile = args[0];   // HDFS 源文件
+        String localFile = args[1];  // 本地目标文件
 
+        // 获取 HDFS 文件系统客户端
         Configuration conf = new Configuration();
         FileSystem fs = FileSystem.get(conf);
         Path hPath = new Path(hdfsFile);
         Path lPath = new Path(localFile);
 
+        // 若目标已存在，依次尝试 localFile_new、localFile_new2……，直到找到不冲突的名称
         int suffix = 0;
         while (Files.exists(Paths.get(lPath.toString()))) {
             suffix++;
             lPath = new Path(localFile + "_new" + (suffix == 1 ? "" : suffix));
         }
 
+        // 下载文件；最后一个参数 true 表示不生成 .crc 校验文件
         fs.copyToLocalFile(false, hPath, lPath, true);
         fs.close();
     }
@@ -175,12 +197,22 @@ import org.apache.hadoop.conf.Configuration;
 import org.apache.hadoop.fs.*;
 import java.io.IOException;
 
+/**
+ * 将 HDFS 文件内容输出到终端。
+ *
+ * 用法：CatFileHDFS <HDFS文件>
+ * 对应 shell 命令：hdfs dfs -cat HDFS文件路径
+ */
 public class CatFileHDFS {
     public static void main(String[] args) throws IOException {
+        // 要查看的 HDFS 文件路径
         String hdfsFile = args[0];
+
+        // 获取 HDFS 文件系统客户端
         Configuration conf = new Configuration();
         FileSystem fs = FileSystem.get(conf);
 
+        // 打开输入流，并把内容复制到标准输出；最后参数 false 表示不自动关闭输入流
         FSDataInputStream in = fs.open(new Path(hdfsFile));
         org.apache.hadoop.io.IOUtils.copyBytes(in, System.out, conf, false);
         in.close();
@@ -229,12 +261,22 @@ import org.apache.hadoop.conf.Configuration;
 import org.apache.hadoop.fs.*;
 import java.io.IOException;
 
+/**
+ * 查看 HDFS 文件的属性（权限、大小、修改时间、路径）。
+ *
+ * 用法：FileInfoHDFS <HDFS文件>
+ * 对应 shell 命令：hdfs dfs -ls -d HDFS文件路径
+ */
 public class FileInfoHDFS {
     public static void main(String[] args) throws IOException {
+        // 要查看属性的 HDFS 文件路径
         String hdfsFile = args[0];
+
+        // 获取 HDFS 文件系统客户端
         Configuration conf = new Configuration();
         FileSystem fs = FileSystem.get(conf);
 
+        // 获取文件状态对象，并逐项打印属性
         FileStatus status = fs.getFileStatus(new Path(hdfsFile));
         System.out.println("权限: " + status.getPermission());
         System.out.println("大小: " + status.getLen());
@@ -285,21 +327,37 @@ import org.apache.hadoop.conf.Configuration;
 import org.apache.hadoop.fs.*;
 import java.io.IOException;
 
+/**
+ * 递归列出 HDFS 目录下的所有文件和子目录及其属性。
+ *
+ * 用法：ListDirHDFS <HDFS目录>
+ * 对应 shell 命令：hdfs dfs -ls -R HDFS目录路径
+ */
 public class ListDirHDFS {
     public static void main(String[] args) throws IOException {
+        // 要递归列出的 HDFS 目录
         String dirPath = args[0];
+
+        // 获取 HDFS 文件系统客户端
         Configuration conf = new Configuration();
         FileSystem fs = FileSystem.get(conf);
 
+        // 从指定目录开始递归遍历
         listFiles(fs, new Path(dirPath));
         fs.close();
     }
 
+    /**
+     * 递归列出目录内容：先打印本层条目，遇到子目录则递归进入。
+     */
     private static void listFiles(FileSystem fs, Path dir) throws IOException {
         FileStatus[] files = fs.listStatus(dir);
         for (FileStatus file : files) {
             System.out.println(file.getPath() + " 权限:" + file.getPermission() + " 大小:" + file.getLen());
-            if (file.isDirectory()) listFiles(fs, file.getPath());
+            if (file.isDirectory()) {
+                // 是目录则递归列出其内容
+                listFiles(fs, file.getPath());
+            }
         }
     }
 }
@@ -344,16 +402,25 @@ import org.apache.hadoop.conf.Configuration;
 import org.apache.hadoop.fs.*;
 import java.io.IOException;
 
+/**
+ * 创建或删除 HDFS 文件（创建时自动补齐父目录）。
+ *
+ * 用法：CreateDeleteFileHDFS <HDFS文件> <true=创建|false=删除>
+ * 对应 shell 命令：hdfs dfs -mkdir -p 父目录 && hdfs dfs -touchz 文件 / hdfs dfs -rm 文件
+ */
 public class CreateDeleteFileHDFS {
     public static void main(String[] args) throws IOException {
+        // 解析命令行参数
         String filePath = args[0];
         boolean create = Boolean.parseBoolean(args[1]);
 
+        // 获取 HDFS 文件系统客户端
         Configuration conf = new Configuration();
         FileSystem fs = FileSystem.get(conf);
         Path path = new Path(filePath);
 
         if (create) {
+            // 若父目录不存在则先创建，再创建空文件（已存在则覆盖为空文件）
             Path parent = path.getParent();
             if (parent != null && !fs.exists(parent) && !fs.mkdirs(parent)) {
                 throw new IOException("无法创建父目录: " + parent);
@@ -362,6 +429,7 @@ public class CreateDeleteFileHDFS {
                 // 创建空文件；文件已存在时覆盖为空文件
             }
         } else if (!fs.delete(path, false)) {
+            // 删除文件（非递归）
             throw new IOException("文件不存在或删除失败: " + path);
         }
         fs.close();
@@ -416,21 +484,32 @@ import org.apache.hadoop.conf.Configuration;
 import org.apache.hadoop.fs.*;
 import java.io.IOException;
 
+/**
+ * 创建或删除 HDFS 目录（删除时可递归）。
+ *
+ * 用法：CreateDeleteDirHDFS <HDFS目录> <true=创建|false=删除> [true=递归删除]
+ * 对应 shell 命令：hdfs dfs -mkdir -p 目录 / hdfs dfs -rm -r 目录
+ */
 public class CreateDeleteDirHDFS {
     public static void main(String[] args) throws IOException {
+        // 解析命令行参数
         String dirPath = args[0];
         boolean create = Boolean.parseBoolean(args[1]);
+        // 第三个参数可选，仅删除时用于控制是否递归
         boolean recursive = args.length > 2 && Boolean.parseBoolean(args[2]);
 
+        // 获取 HDFS 文件系统客户端
         Configuration conf = new Configuration();
         FileSystem fs = FileSystem.get(conf);
         Path path = new Path(dirPath);
 
         if (create) {
+            // 创建目录（mkdirs 会自动创建所有不存在的父目录）
             if (!fs.exists(path) && !fs.mkdirs(path)) {
                 throw new IOException("无法创建目录: " + path);
             }
         } else if (!fs.delete(path, recursive)) {
+            // 删除目录；recursive=true 才能删除非空目录
             throw new IOException("目录不存在、非空且未启用递归删除，或删除失败: " + path);
         }
         fs.close();
@@ -458,23 +537,34 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
+/**
+ * 向 HDFS 文件开头或结尾追加内容。
+ *
+ * 用法：AppendFileHDFS <HDFS文件> <本地内容文件> <true=结尾|false=开头>
+ * 对应 shell 命令：hdfs dfs -appendToFile 本地文件 HDFS文件路径（仅支持结尾追加）
+ */
 public class AppendFileHDFS {
     public static void main(String[] args) throws IOException {
-        String hdfsFile = args[0];
-        String contentFile = args[1];
-        boolean appendToEnd = Boolean.parseBoolean(args[2]);
+        // 解析命令行参数
+        String hdfsFile = args[0];       // 目标 HDFS 文件
+        String contentFile = args[1];    // 存放新增内容的本地文件
+        boolean appendToEnd = Boolean.parseBoolean(args[2]); // 是否追加到结尾
 
+        // 获取 HDFS 文件系统客户端
         Configuration conf = new Configuration();
         FileSystem fs = FileSystem.get(conf);
         Path path = new Path(hdfsFile);
 
+        // 读取本地文件中的新增内容
         byte[] newContent = Files.readAllBytes(Paths.get(contentFile));
 
         if (appendToEnd) {
+            // 结尾追加：打开追加流，直接写入新内容
             FSDataOutputStream out = fs.append(path);
             out.write(newContent);
             out.close();
         } else {
+            // 开头追加：先读出旧内容，再把「新内容 + 旧内容」整体覆盖写回
             FSDataInputStream in = fs.open(path);
             byte[] oldContent = org.apache.hadoop.io.IOUtils.readFullyToByteArray(in);
             in.close();
@@ -536,12 +626,23 @@ import org.apache.hadoop.conf.Configuration;
 import org.apache.hadoop.fs.*;
 import java.io.IOException;
 
+/**
+ * 删除 HDFS 中的单个文件。
+ *
+ * 用法：DeleteFileHDFS <HDFS文件>
+ * 对应 shell 命令：hdfs dfs -rm HDFS文件路径
+ */
 public class DeleteFileHDFS {
     public static void main(String[] args) throws IOException {
+        // 要删除的 HDFS 文件路径
         String hdfsFile = args[0];
+
+        // 获取 HDFS 文件系统客户端
         Configuration conf = new Configuration();
         FileSystem fs = FileSystem.get(conf);
         Path path = new Path(hdfsFile);
+
+        // 删除文件；delete 第二个参数 false 表示不递归
         if (!fs.delete(path, false)) {
             fs.close();
             throw new IOException("文件不存在或删除失败: " + path);
@@ -590,15 +691,25 @@ import org.apache.hadoop.conf.Configuration;
 import org.apache.hadoop.fs.*;
 import java.io.IOException;
 
+/**
+ * 移动（重命名）HDFS 文件或目录。
+ *
+ * 用法：MoveFileHDFS <源路径> <目标路径>
+ * 对应 shell 命令：hdfs dfs -mv 源路径 目标路径
+ */
 public class MoveFileHDFS {
     public static void main(String[] args) throws IOException {
-        String srcPath = args[0];
-        String dstPath = args[1];
+        // 解析命令行参数
+        String srcPath = args[0];  // 源路径
+        String dstPath = args[1];  // 目标路径
 
+        // 获取 HDFS 文件系统客户端
         Configuration conf = new Configuration();
         FileSystem fs = FileSystem.get(conf);
         Path src = new Path(srcPath);
         Path dst = new Path(dstPath);
+
+        // rename 即移动；失败时抛出带提示的异常
         if (!fs.rename(src, dst)) {
             fs.close();
             throw new IOException("移动失败，请检查源路径、目标路径及目标父目录: " + src + " -> " + dst);
