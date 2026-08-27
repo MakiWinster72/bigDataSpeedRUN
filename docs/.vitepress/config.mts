@@ -69,7 +69,6 @@ export default defineConfig(({ mode }) => {
     ignoreDeadLinks: true,
 
     themeConfig: {
-      logo: "/favicons.svg",
       siteTitle: "大数据技术原理",
       outline: {
         level: [2, 3],
@@ -85,10 +84,6 @@ export default defineConfig(({ mode }) => {
           link: "/quickstart",
         },
         {
-          text: "实验前基础知识",
-          link: "/other/preKnowages",
-        },
-        {
           text: "实验一：虚拟机环境",
           items: [
             { text: "虚拟机配置", link: "/lab1/virtualMachine" },
@@ -99,32 +94,32 @@ export default defineConfig(({ mode }) => {
         {
           text: "实验二：HDFS",
           items: [
-            { text: "Docker + VS Code 实验", link: "/lab2/lab2-docker" },
             { text: "HDFS Java", link: "/lab2/java" },
+            { text: "Docker", link: "/lab2/lab2-docker" },
           ],
         },
         {
           text: "实验三：HBase",
           items: [
-            { text: "Docker + VS Code 实验", link: "/lab3/lab3-docker" },
             { text: "HBase 环境", link: "/lab3/hbaseInstall" },
             { text: "HBase Java", link: "/lab3/java" },
+            { text: "Docker", link: "/lab3/lab3-docker" },
           ],
         },
         {
           text: "实验四：数据库与 NoSQL",
           items: [
-            { text: "Docker + VS Code 实验", link: "/lab4/lab4-docker" },
             { text: "RDS for MySQL", link: "/lab4/RDS" },
             { text: "SQL 对比", link: "/lab4/SQLcompare" },
             { text: "Ubuntu 安装 MySQL", link: "/lab4/InstallMysqlInUbuntu" },
+            { text: "Docker", link: "/lab4/lab4-docker" },
           ],
         },
         {
           text: "实验五：MapReduce",
           items: [
-            { text: "MapReduce Python", link: "/lab5/python" },
             { text: "MapReduce Java", link: "/lab5/java" },
+            { text: "Docker", link: "/lab5/lab5-docker" },
           ],
         },
         {
