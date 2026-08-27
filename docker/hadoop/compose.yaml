@@ -20,8 +20,9 @@ services:
     volumes:
       # 将 NameNode 元数据持久化到宿主机
       - ./data/namenode:/data
-      # 挂载实验二源码，便于通过 VS Code 直接在容器中编辑
+      # 挂载实验源码，便于通过 VS Code 直接在容器中编辑
       - ../../docs/lab2/code:/home/hadoop/lab2/code
+      - ../../docs/lab5/code:/home/hadoop/lab5/code
     ports:
       # NameNode Web 管理界面：http://localhost:9870
       - "9870:9870"
