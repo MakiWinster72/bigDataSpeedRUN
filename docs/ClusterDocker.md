@@ -174,7 +174,7 @@ DROP TABLE cluster_test;
 
 ## 八、验证 Spark
 
-查看 Spark 集群页面：<http://localhost:8080>。
+查看 Spark 集群页面：`http://localhost:8080`。
 
 页面中应显示两个 Worker。也可以查看日志：
 
@@ -204,14 +204,14 @@ Pi is roughly 3.14
 
 | 服务 | 地址 |
 | --- | --- |
-| Hadoop NameNode | <http://localhost:9870> |
-| YARN ResourceManager | <http://localhost:8088> |
-| HBase Master | <http://localhost:16010> |
-| HiveServer2 Web | <http://localhost:10002> |
-| Spark Master | <http://localhost:8080> |
-| Worker1 DataNode | <http://localhost:9864> |
-| Worker2 DataNode | <http://localhost:9865> |
-| Worker3 DataNode | <http://localhost:9866> |
+| Hadoop NameNode | `http://localhost:9870` |
+| YARN ResourceManager | `http://localhost:8088` |
+| HBase Master | `http://localhost:16010` |
+| HiveServer2 Web | `http://localhost:10002` |
+| Spark Master | `http://localhost:8080` |
+| Worker1 DataNode | `http://localhost:9864` |
+| Worker2 DataNode | `http://localhost:9865` |
+| Worker3 DataNode | `http://localhost:9866` |
 
 ## 十、停止和清理
 

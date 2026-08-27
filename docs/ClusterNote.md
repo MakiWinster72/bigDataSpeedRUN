@@ -14,16 +14,15 @@
 
 ### 软件
 
-| 软件名称      | 版本        |
-| ------------- | ----------- |
-| Ubuntu 虚拟机 | 24.04.4 LTS |
-| Hadoop        | 3.4.2       |
-| HBase         | 2.6.3       |
-| Hive          | 4.2.0       |
-| Zookeeper     | 3.8.5       |
-| Spark         | 4.0.1       |
-| Scala         | 2.13.16     |
-| OpenJDK       | 21          |
+| 软件名称 | 版本 |
+| --- | --- |
+| Ubuntu 虚拟机 | 26.04 LTS |
+| Hadoop | 3.5.0 |
+| HBase | 2.6.6 |
+| Hive | 4.2.0 |
+| ZooKeeper | 3.9.3 |
+| Spark | 4.2.0 |
+| OpenJDK | 17 |
 
 ## 实验步骤
 
@@ -217,7 +216,7 @@ ssh slave3
 或 wget 下载
 
 ```bash
-wget https://mirrors.huaweicloud.com/openjdk/21/openjdk-21_linux-x64_bin.tar.gz
+wget https://mirrors.huaweicloud.com/openjdk/17/openjdk-17_linux-x64_bin.tar.gz
 ```
 
 #### 安装
@@ -225,14 +224,14 @@ wget https://mirrors.huaweicloud.com/openjdk/21/openjdk-21_linux-x64_bin.tar.gz
 ```bash
 tar -xzf openjdk(按下tab)
 sudo mkdir /usr/lib/jvm
-sudo mv jdk-21 /usr/lib/jvm/jdk21   # 常见jdk都安装在这里，也可自己选定地方
+sudo mv jdk-17 /usr/lib/jvm/jdk17   # 常见jdk都安装在这里，也可自己选定地方
 ```
 
 编辑`~/.profile`文件，写入 JAVA_HOME
 
 ```bash
 # JAVA
-export JAVA_HOME=/usr/lib/jvm/jdk21
+export JAVA_HOME=/usr/lib/jvm/jdk17
 export PATH=$JAVA_HOME/bin:$PATH
 ```
 
@@ -244,9 +243,9 @@ export PATH=$JAVA_HOME/bin:$PATH
 #### 分发 java 并安装
 
 ```bash
-./run.sh slaves scp /usr/lib/jvm/jdk21 ~   # 分发jdk21到用户home目录
+./run.sh slaves scp /usr/lib/jvm/jdk17 ~   # 分发jdk17到用户home目录
 ./run.sh slaves ssh "sudo mkdir -p /usr/lib/jvm"  # 创建jvm文件夹
-./run.sh slaves ssh "sudo mv ~/jdk21 /usr/lib/jvm/jdk21"  # 移动jdk21到jvm目录
+./run.sh slaves ssh "sudo mv ~/jdk17 /usr/lib/jvm/jdk17"  # 移动jdk17到jvm目录
 ./run.sh slaves scp ~/.profile ~/.profile  # 分发.profile文件
 ```
 
@@ -257,10 +256,10 @@ export PATH=$JAVA_HOME/bin:$PATH
 
 #### 下载
 
-前往[阿里云镜像站](https://mirrors.aliyun.com/apache/zookeeper/zookeeper-3.8.5/?spm=a2c6h.25603864.0.0.53226961zXU2VX)或 wget 下载
+前往[阿里云镜像站](https://mirrors.aliyun.com/apache/zookeeper/zookeeper-3.9.3/)或 wget 下载
 
 ```bash
-wget https://mirrors.aliyun.com/apache/zookeeper/zookeeper-3.8.5/apache-zookeeper-3.8.5-bin.tar.gz
+wget https://mirrors.aliyun.com/apache/zookeeper/zookeeper-3.9.3/apache-zookeeper-3.9.3-bin.tar.gz
 ```
 
 将本地 zookeeper 安装包发送给 master
@@ -374,7 +373,7 @@ zkServer.sh status
 #### 将本地 hadoop 安装包发送给 master
 
 ```bash
-scp hadoop-3.4.2.tar.gz hadoop@master:~
+scp hadoop-3.5.0.tar.gz hadoop@master:~
 ```
 
 #### master 安装 hadoop
@@ -592,7 +591,7 @@ slaves
 前往[阿里云镜像站](https://mirrors.aliyun.com/apache/hbase/)或 wget 下载
 
 ```bash
-wget https://mirrors.aliyun.com/apache/hbase/2.6.4/hbase-2.6.4-bin.tar.gz
+wget https://mirrors.aliyun.com/apache/hbase/2.6.6/hbase-2.6.6-hadoop3-bin.tar.gz
 ```
 
 将 hbase 安装包发送到 master 上
@@ -612,7 +611,7 @@ vim /usr/local/hbase/conf/hbase.env.sh
 
 ```bash
 export HBASE_MANAGES_ZK=false
-export JAVA_HOME=/usr/lib/jvm/jdk21
+export JAVA_HOME=/usr/lib/jvm/jdk17
 export HBASE_CLASSPATH=/usr/local/hadoop/etc/hadoop
 export HBASE_DISABLE_HADOOP_CLASSPATH_LOOKUP="true"
 ```
@@ -1062,11 +1061,11 @@ export PATH=$SCALA_HOME/bin:$PATH
 
 #### 下载 spark
 
-[阿里云镜像站](https://mirrors.aliyun.com/apache/spark/spark-4.0.1/spark-4.0.1-bin-hadoop3.tgz)
+[阿里云镜像站](https://mirrors.aliyun.com/apache/spark/spark-4.2.0/spark-4.2.0-bin-hadoop3.tgz)
 或 wget 下载
 
 ```bash
-wget https://mirrors.aliyun.com/apache/spark/spark-4.0.1/spark-4.0.1-bin-hadoop3.tgz
+wget https://mirrors.aliyun.com/apache/spark/spark-4.2.0/spark-4.2.0-bin-hadoop3.tgz
 ```
 
 解压并安装
@@ -1093,7 +1092,7 @@ vim spark-env.sh
 # ----------------------------
 # Java & Scala 环境
 # ----------------------------
-export JAVA_HOME=/usr/lib/jvm/jdk21
+export JAVA_HOME=/usr/lib/jvm/jdk17
 export SCALA_HOME=/usr/local/scala
 export PATH=$JAVA_HOME/bin:$SCALA_HOME/bin:$PATH
 
@@ -1239,7 +1238,7 @@ sudo ufw allow 22/tcp
 
 ### jdk 版本问题
 
-起初按课程要求采用 1.8u202，但在运行 HBase 时发现要求 jdk11 以上，后使用 jdk11。安装 Hive 时发现 hive 运行需要 jdk21，后安装 jdk21。
+起初按课程要求采用 1.8u202，但在运行 HBase 时发现要求 jdk11 以上，后使用 jdk11。后续组件版本升级后，最终统一使用 OpenJDK 17。
 更换 jdk 版本时应记得同时更改 profile，hadoop，yarn，hbase，spark 的 jdk 地址
 
 ### 空间不足
