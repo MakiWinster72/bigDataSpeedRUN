@@ -123,8 +123,11 @@ export default defineConfig(({ mode }) => {
           ],
         },
         {
-          text: "集群搭建实验报告",
-          link: "/ClusterNote",
+          text: "最终集群实验",
+          items: [
+            { text: "集群搭建实验报告", link: "/ClusterNote" },
+            { text: "Docker", link: "/ClusterDocker" },
+          ],
         },
         {
           text: "其他资料",

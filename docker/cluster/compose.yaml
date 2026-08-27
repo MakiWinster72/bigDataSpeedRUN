@@ -1,0 +1,258 @@
+x-hadoop-common: &hadoop-common
+  build: ../hadoop
+  image: bigdata-hadoop:3.5.0
+  env_file: hadoop.env
+  networks: [cluster]
+  restart: unless-stopped
+
+x-zookeeper-common: &zookeeper-common
+  image: zookeeper:3.9.3
+  environment:
+    ZOO_STANDALONE_ENABLED: "false"
+    ZOO_SERVERS: "server.1=zk1:2888:3888;2181 server.2=zk2:2888:3888;2181 server.3=zk3:2888:3888;2181"
+  networks: [cluster]
+  restart: unless-stopped
+
+x-hbase-common: &hbase-common
+  build: ../hbase
+  image: bigdata-hbase:2.6.6
+  volumes:
+    - ./hbase-site.xml:/opt/hbase/conf/hbase-site.xml:ro
+  networks: [cluster]
+  restart: unless-stopped
+
+services:
+  master:
+    <<: *hadoop-common
+    container_name: cluster-master
+    hostname: master
+    command: ["bash", "/opt/cluster/start-master.sh"]
+    environment:
+      ENSURE_NAMENODE_DIR: /data/hdfs/name
+    volumes:
+      - ./data/master:/data
+      - ./start-master.sh:/opt/cluster/start-master.sh:ro
+    ports:
+      - "8020:8020"
+      - "9870:9870"
+      - "8088:8088"
+    mem_limit: 2g
+
+  worker1:
+    <<: *hadoop-common
+    container_name: cluster-worker1
+    hostname: worker1
+    command: ["bash", "/opt/cluster/start-worker.sh"]
+    depends_on: [master]
+    volumes:
+      - ./data/worker1:/data
+      - ./start-worker.sh:/opt/cluster/start-worker.sh:ro
+    ports:
+      - "9864:9864"
+      - "8042:8042"
+    mem_limit: 1g
+
+  worker2:
+    <<: *hadoop-common
+    container_name: cluster-worker2
+    hostname: worker2
+    command: ["bash", "/opt/cluster/start-worker.sh"]
+    depends_on: [master]
+    volumes:
+      - ./data/worker2:/data
+      - ./start-worker.sh:/opt/cluster/start-worker.sh:ro
+    ports:
+      - "9865:9864"
+      - "8043:8042"
+    mem_limit: 1g
+
+  worker3:
+    <<: *hadoop-common
+    container_name: cluster-worker3
+    hostname: worker3
+    command: ["bash", "/opt/cluster/start-worker.sh"]
+    depends_on: [master]
+    volumes:
+      - ./data/worker3:/data
+      - ./start-worker.sh:/opt/cluster/start-worker.sh:ro
+    ports:
+      - "9866:9864"
+      - "8044:8042"
+    mem_limit: 1g
+
+  zk1:
+    <<: *zookeeper-common
+    container_name: cluster-zk1
+    hostname: zk1
+    environment:
+      ZOO_MY_ID: 1
+      ZOO_STANDALONE_ENABLED: "false"
+      ZOO_SERVERS: "server.1=zk1:2888:3888;2181 server.2=zk2:2888:3888;2181 server.3=zk3:2888:3888;2181"
+    volumes:
+      - ./data/zk1:/data
+      - ./data/zk1-log:/datalog
+    ports:
+      - "2181:2181"
+    mem_limit: 512m
+
+  zk2:
+    <<: *zookeeper-common
+    container_name: cluster-zk2
+    hostname: zk2
+    environment:
+      ZOO_MY_ID: 2
+      ZOO_STANDALONE_ENABLED: "false"
+      ZOO_SERVERS: "server.1=zk1:2888:3888;2181 server.2=zk2:2888:3888;2181 server.3=zk3:2888:3888;2181"
+    volumes:
+      - ./data/zk2:/data
+      - ./data/zk2-log:/datalog
+    mem_limit: 512m
+
+  zk3:
+    <<: *zookeeper-common
+    container_name: cluster-zk3
+    hostname: zk3
+    environment:
+      ZOO_MY_ID: 3
+      ZOO_STANDALONE_ENABLED: "false"
+      ZOO_SERVERS: "server.1=zk1:2888:3888;2181 server.2=zk2:2888:3888;2181 server.3=zk3:2888:3888;2181"
+    volumes:
+      - ./data/zk3:/data
+      - ./data/zk3-log:/datalog
+    mem_limit: 512m
+
+  hbase-master:
+    <<: *hbase-common
+    container_name: cluster-hbase-master
+    hostname: hbase-master
+    command: ["bash", "/opt/cluster/start-hbase-master.sh"]
+    depends_on: [master, zk1, zk2, zk3]
+    volumes:
+      - ./hbase-site.xml:/opt/hbase/conf/hbase-site.xml:ro
+      - ./start-hbase-master.sh:/opt/cluster/start-hbase-master.sh:ro
+    ports:
+      - "16010:16010"
+    mem_limit: 1g
+
+  regionserver1:
+    <<: *hbase-common
+    container_name: cluster-regionserver1
+    hostname: cluster-regionserver1.bigdata-cluster
+    command: ["bash", "/opt/cluster/start-hbase-regionserver.sh"]
+    depends_on: [hbase-master]
+    volumes:
+      - ./hbase-site.xml:/opt/hbase/conf/hbase-site.xml:ro
+      - ./start-hbase-regionserver.sh:/opt/cluster/start-hbase-regionserver.sh:ro
+    ports:
+      - "16030:16030"
+    mem_limit: 768m
+
+  regionserver2:
+    <<: *hbase-common
+    container_name: cluster-regionserver2
+    hostname: cluster-regionserver2.bigdata-cluster
+    command: ["bash", "/opt/cluster/start-hbase-regionserver.sh"]
+    depends_on: [hbase-master]
+    volumes:
+      - ./hbase-site.xml:/opt/hbase/conf/hbase-site.xml:ro
+      - ./start-hbase-regionserver.sh:/opt/cluster/start-hbase-regionserver.sh:ro
+    ports:
+      - "16031:16030"
+    mem_limit: 768m
+
+  regionserver3:
+    <<: *hbase-common
+    container_name: cluster-regionserver3
+    hostname: cluster-regionserver3.bigdata-cluster
+    command: ["bash", "/opt/cluster/start-hbase-regionserver.sh"]
+    depends_on: [hbase-master]
+    volumes:
+      - ./hbase-site.xml:/opt/hbase/conf/hbase-site.xml:ro
+      - ./start-hbase-regionserver.sh:/opt/cluster/start-hbase-regionserver.sh:ro
+    ports:
+      - "16032:16030"
+    mem_limit: 768m
+
+  hive:
+    image: apache/hive:4.2.0
+    container_name: cluster-hive
+    hostname: hive
+    environment:
+      SERVICE_NAME: hiveserver2
+    depends_on: [master]
+    volumes:
+      - ./core-site.xml:/opt/hive/conf/core-site.xml:ro
+      - ./hdfs-site.xml:/opt/hive/conf/hdfs-site.xml:ro
+      - ./yarn-site.xml:/opt/hive/conf/yarn-site.xml:ro
+      - ./hive-site.xml:/opt/hive/conf/hive-site.xml:ro
+      - ./data/hive:/opt/hive/data
+    ports:
+      - "10000:10000"
+      - "10002:10002"
+    networks: [cluster]
+    restart: unless-stopped
+    mem_limit: 1536m
+
+  spark-master:
+    image: apache/spark:4.2.0
+    container_name: cluster-spark-master
+    hostname: spark-master
+    command:
+      ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.master.Master"]
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+    volumes:
+      - ./core-site.xml:/opt/spark/conf/core-site.xml:ro
+      - ./hdfs-site.xml:/opt/spark/conf/hdfs-site.xml:ro
+    ports:
+      - "7077:7077"
+      - "8080:8080"
+    networks: [cluster]
+    restart: unless-stopped
+    mem_limit: 1g
+
+  spark-worker1:
+    image: apache/spark:4.2.0
+    container_name: cluster-spark-worker1
+    hostname: spark-worker1
+    command:
+      [
+        "/opt/spark/bin/spark-class",
+        "org.apache.spark.deploy.worker.Worker",
+        "spark://spark-master:7077",
+      ]
+    depends_on: [spark-master]
+    environment:
+      SPARK_WORKER_CORES: 1
+      SPARK_WORKER_MEMORY: 1g
+      SPARK_NO_DAEMONIZE: "true"
+    ports:
+      - "8081:8081"
+    networks: [cluster]
+    restart: unless-stopped
+    mem_limit: 1536m
+
+  spark-worker2:
+    image: apache/spark:4.2.0
+    container_name: cluster-spark-worker2
+    hostname: spark-worker2
+    command:
+      [
+        "/opt/spark/bin/spark-class",
+        "org.apache.spark.deploy.worker.Worker",
+        "spark://spark-master:7077",
+      ]
+    depends_on: [spark-master]
+    environment:
+      SPARK_WORKER_CORES: 1
+      SPARK_WORKER_MEMORY: 1g
+      SPARK_NO_DAEMONIZE: "true"
+    ports:
+      - "8082:8081"
+    networks: [cluster]
+    restart: unless-stopped
+    mem_limit: 1536m
+
+networks:
+  cluster:
+    name: bigdata-cluster
