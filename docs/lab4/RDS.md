@@ -436,5 +436,3 @@ pub async fn delete_photo(pool: &MySqlPool, id: i32) -> Result<String, sqlx::Err
 | **后端**   | Rust Actix Web 4.0 | 高性能异步 Web 框架               |
 | **后端**   | SQLx 0.7           | 与 MySQL 配合的类型安全数据库操作 |
 | **数据库** | MySQL              | 存储照片元数据的关系型数据库      |
-
-详细文档 => [PhotoWall 概览](../photowallDocs/overview.md)
