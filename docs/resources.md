@@ -2,20 +2,23 @@
 
 > 避免网络问题，均使用国内镜像站(阿里云)下载。
 
-[阿里云](https://mirrors.aliyun.com/ubuntu-releases/)
-可选择[desktop](<lab1/virtualMachine.md#Ubuntu Desktop>)或[server](<lab1/virtualMachine.md#Ubuntu Server>)进行安装。
+[Ubuntu 系统镜像下载](https://mirrors.aliyun.com/ubuntu-releases/26.04)
 
-里面的数字表示版本号，ubuntu的版本号是 年份.月份，例如 26.04 是 2026年4月的版本。
+可以选择 `ubuntu-26.04-desktop-amd64.iso` 或 `ubuntu-26.04-live-server-amd64.iso`, 前者有桌面环境
 
-lts 表示长期支持版，每两年一个 lts 版本，26年往前递推。
+> [!note]
+>
+> 数字表示版本号，ubuntu的版本号是 `年份.月份`，例如 26.04 是 2026 年 04 月的版本。
+>
+> lts 表示长期支持版，每两年一个 lts 版本，26 年往前递推。
 
 ### 服务器
 
-[领取 ECS 服务器](other/freeECS.md)
+[试用 ECS 服务器](other/freeECS.md)
 
 ### 云数据库
 
-[领取 RDS 云数据库](other/freeRDS.md)
+[试用 RDS 云数据库](other/freeRDS.md)
 
 ## 大数据组件
 
@@ -31,7 +34,7 @@ lts 表示长期支持版，每两年一个 lts 版本，26年往前递推。
 > ECS VPC网络访问地址: <http://mirrors.cloud.aliyuncs.com/>
 > ECS 经典网络访问地址: <http://mirrors.aliyuncs.com/>
 
-## JAVA
+## Java
 
 ```bash
 # 在 ubuntu 中使用
