@@ -76,6 +76,7 @@ npm run docs:dev
 ### 6. 期末集群搭建
 
 完全分布式集群（Hadoop / HBase / Hive / Spark 等）的搭建记录。
+提供物理多机部署记录，以及包含 Hadoop、ZooKeeper、HBase、Hive 和 Spark 的完整 Docker Compose 集群。
 
 ### 7. 其他资料
 
