@@ -20,46 +20,36 @@
 
 ### 1. 环境准备
 
-主机类型选择：虚拟机、云服务器、WSL（Windows Subsystem for Linux）
+主机类型选择：[虚拟机配置](./lab1/virtualMachine)、[云服务器领取](./other/freeECS)、WSL（Windows Subsystem for Linux）。完成环境选择后，继续进行 [Hadoop 安装](./lab1/hadoopInstall)。
 
 > 各有好处，但最建议使用虚拟机
 > 使用虚拟机进行实验完全免费，并且可以随时对虚拟机进行快照，随时恢复。即使没看懂乱搞搞崩了，也随时可以重新新建一个。
 > 云服务器有免费试用和教育试用，但是设备配置太低(免费服务器多为2核2G服务器)，并且有流量问题（公网流量），还需要自己会配置安全组等。
 > 云服务器一般同学只能拿到一台，虚拟机基本上能多开2/3台都可以。
 
-**文件传输**：掌握主机和虚拟机间多种文件传输方式
+**[文件传输](./other/otherWaysTransferFileToVM)**：掌握主机和虚拟机间多种文件传输方式
 
 为方便较为进阶的同学的实验，添加了 Docker 的配置，会 docker 的同学直接一键配置就可以！
 
 ### 2. HDFS 实验
 
-**伪分布式模式**：单节点 Hadoop 环境搭建
-**完全分布式**：多节点 Hadoop 集群配置
-**HDFS 操作**：文件系统基本命令和使用
+**[伪分布式模式](./lab1/PseudoDistributed)**：单节点 Hadoop 环境搭建  
+**[完全分布式](./ClusterNote)**：多节点 Hadoop 集群配置  
+**[HDFS 操作](./lab2/java)**：文件系统基本命令和使用
 
 ### 3. HBase 实验
 
-**HBase 安装**：在 Hadoop 基础上安装 HBase
-**Shell 操作**：HBase 基本命令和表操作
+**[HBase 安装](./lab3/hbaseInstall)**：在 Hadoop 基础上安装 HBase  
+**[Java API 操作](./lab3/java)**：HBase 基本命令和表操作
 
 ### 4. 数据库实验
 
-**云数据库**：RDS for MySQL 的使用
-**SQL 对比**：传统 SQL 与 NoSQL 的使用对比
+**[云数据库领取](./other/freeRDS)**：申请 RDS for MySQL 实例  
+**[RDS for MySQL](./lab4/RDS)**：云数据库的使用  
+**[SQL 对比](./lab4/SQLcompare)**：传统 SQL 与 NoSQL 的使用对比
 
 ### 5. MapReduce
 
-**编程模型**：Map 和 Reduce 函数编写
-**案例实践**：词频统计、数据分析等
+**[编程模型与案例实践](./lab5/java)**：Map 和 Reduce 函数编写、词频统计与数据分析等
 
-### 6. 期末集群搭建
-
-## 索引
-
-[实验1：虚拟机安装](./lab1/virtualMachine)
-[实验2：Hadoop 集群安装与HDFS的常见命令](./lab1/hadoopInstall)
-[实验3：HBase 安装与常见命令](./lab3/hbaseInstall)
-[实验4.1：云数据库](./lab4/RDS)
-[实验4.2：数据库比较](./lab4/RDS)
-[实验5：MapReduce](./lab5/java)
-[集群搭建](./ClusterNote)
+### 6. [期末集群搭建](./ClusterNote)
