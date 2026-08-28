@@ -11,9 +11,9 @@
 在 `~/.profile` 中增加 ZooKeeper 与 HBase 的环境变量：
 
 ```bash
-export ZOOKEEPER_HOME=/usr/local/zookeeper
+export ZOOKEEPER_HOME=/opt/zookeeper
 export PATH=$PATH:$ZOOKEEPER_HOME/bin
-export HBASE_HOME=/usr/local/hbase
+export HBASE_HOME=/opt/hbase
 export PATH=$PATH:$HBASE_HOME/bin
 ```
 
@@ -25,9 +25,9 @@ export PATH=$PATH:$HBASE_HOME/bin
 
    ```bash
    wget https://mirrors.aliyun.com/apache/zookeeper/zookeeper-3.9.3/apache-zookeeper-3.9.3-bin.tar.gz
-   sudo tar -xzf apache-zookeeper-3.9.3-bin.tar.gz -C /usr/local
-   sudo mv /usr/local/apache-zookeeper-3.9.3-bin /usr/local/zookeeper
-   sudo chown -R hadoop:hadoop /usr/local/zookeeper
+   sudo tar -xzf apache-zookeeper-3.9.3-bin.tar.gz -C /opt
+   sudo mv /opt/apache-zookeeper-3.9.3-bin /opt/zookeeper
+   sudo chown -R hadoop:hadoop /opt/zookeeper
    ```
 
 2. 创建配置文件：
@@ -39,14 +39,14 @@ export PATH=$PATH:$HBASE_HOME/bin
    修改 `zoo.cfg`，设置数据目录与客户端端口：
 
    ```properties
-   dataDir=/usr/local/zookeeper/data
+   dataDir=/opt/zookeeper/data
    clientPort=2181
    ```
 
    创建数据目录：
 
    ```bash
-   sudo mkdir -p /usr/local/zookeeper/data
+   sudo mkdir -p /opt/zookeeper/data
    ```
 
 3. 启动 ZooKeeper：
@@ -62,9 +62,9 @@ export PATH=$PATH:$HBASE_HOME/bin
 
    ```bash
    wget https://mirrors.aliyun.com/apache/hbase/2.6.6/hbase-2.6.6-hadoop3-bin.tar.gz
-   sudo tar -xzf hbase-2.6.6-hadoop3-bin.tar.gz -C /usr/local
-   sudo mv /usr/local/hbase-2.6.6-hadoop3 /usr/local/hbase
-   sudo chown -R hadoop:hadoop /usr/local/hbase
+   sudo tar -xzf hbase-2.6.6-hadoop3-bin.tar.gz -C /opt
+   sudo mv /opt/hbase-2.6.6-hadoop3 /opt/hbase
+   sudo chown -R hadoop:hadoop /opt/hbase
    ```
 
 2. 配置 HBase：
@@ -91,7 +91,7 @@ export PATH=$PATH:$HBASE_HOME/bin
      </property>
      <property>
        <name>hbase.zookeeper.property.dataDir</name>
-       <value>/usr/local/zookeeper/data</value>
+       <value>/opt/zookeeper/data</value>
      </property>
      <property>
        <name>hbase.zookeeper.property.clientPort</name>
@@ -117,7 +117,7 @@ export PATH=$PATH:$HBASE_HOME/bin
    ```bash
    export HBASE_MANAGES_ZK=false
    export JAVA_HOME=/usr/lib/jvm/jdk17
-   export HBASE_CLASSPATH=/usr/local/hadoop/etc/hadoop
+   export HBASE_CLASSPATH=/opt/hadoop/etc/hadoop
    export HBASE_DISABLE_HADOOP_CLASSPATH_LOOKUP="true"
    ```
 
