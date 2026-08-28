@@ -3,7 +3,7 @@ x-hadoop-common: &hadoop-common
   image: bigdata-hadoop:3.5.0
   env_file: hadoop.env
   networks: [cluster]
-  restart: unless-stopped
+  restart: "no"
 
 x-zookeeper-common: &zookeeper-common
   image: zookeeper:3.9.3
@@ -11,7 +11,7 @@ x-zookeeper-common: &zookeeper-common
     ZOO_STANDALONE_ENABLED: "false"
     ZOO_SERVERS: "server.1=zk1:2888:3888;2181 server.2=zk2:2888:3888;2181 server.3=zk3:2888:3888;2181"
   networks: [cluster]
-  restart: unless-stopped
+  restart: "no"
 
 x-hbase-common: &hbase-common
   build: ../hbase
@@ -19,7 +19,7 @@ x-hbase-common: &hbase-common
   volumes:
     - ./hbase-site.xml:/opt/hbase/conf/hbase-site.xml:ro
   networks: [cluster]
-  restart: unless-stopped
+  restart: "no"
 
 services:
   master:
@@ -190,7 +190,7 @@ services:
       - "10000:10000"
       - "10002:10002"
     networks: [cluster]
-    restart: unless-stopped
+    restart: "no"
     mem_limit: 1536m
 
   spark-master:
@@ -208,7 +208,7 @@ services:
       - "7077:7077"
       - "8080:8080"
     networks: [cluster]
-    restart: unless-stopped
+    restart: "no"
     mem_limit: 1g
 
   spark-worker1:
@@ -229,7 +229,7 @@ services:
     ports:
       - "8081:8081"
     networks: [cluster]
-    restart: unless-stopped
+    restart: "no"
     mem_limit: 1536m
 
   spark-worker2:
@@ -250,7 +250,7 @@ services:
     ports:
       - "8082:8081"
     networks: [cluster]
-    restart: unless-stopped
+    restart: "no"
     mem_limit: 1536m
 
 networks:
