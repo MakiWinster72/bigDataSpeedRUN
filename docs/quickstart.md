@@ -16,6 +16,19 @@
 
 > Ubuntu 每两年提供一个lts（long term support）版本, 26.04 意思就是2026年4月版本.
 
+## 借助 AI 辅助实验
+
+按下 `Windows` 键，搜索 `Powershell`，会出现一个终端
+
+```
+cd ~/Documents
+git clone https://gh-proxy.com/https://github.com/MakiWinster72/bigDataSpeedRUN
+```
+
+然后你就得到本实验项目的文档和后续用到的代码文件和Docker文件了。
+
+让 AI 打开此目录，进行咨询即可。
+
 ## 实验流程概览
 
 ### 1. 环境准备
@@ -28,6 +41,7 @@
 > 云服务器一般同学只能拿到一台，虚拟机基本上能多开2/3台都可以。
 
 **[文件传输](./other/otherWaysTransferFileToVM)**：掌握主机和虚拟机间多种文件传输方式
+[vscode远程连接](./other/vscodessh.md)：使用 vscode ssh 到 Linux 主机，这样你就可以使用 AI 功能了！也方便自己编辑文件，不再需要学习 vim 等编辑器，当然 vim 还是非常有用的！绝对值得一学。
 
 为方便较为进阶的同学的实验，添加了 Docker 的配置，会 docker 的同学直接一键配置就可以！
 
