@@ -1,8 +1,14 @@
 # HBase Java API 实验
 
-本实验使用 HBase 2.6 API 完成表查询、数据扫描、列族修改、清空表和行数统计。请先完成 [HBase Docker 环境](./hbaseInstall.md)。
+> [!note]
+> 本实验使用 HBase 2.6 API 完成表查询、数据扫描、列族修改、清空表和行数统计。请先完成 [HBase 安装](./hbaseInstall.md)。
 
-Java 源码已经分别保存在 `docs/lab3/code/`：
+> [!tip]
+> 会 Docker 的同学也可以改用 [Docker 快捷方式](./lab3-docker.md) 完成本实验。
+
+## 一、准备源码
+
+Java 源码位于 `docs/lab3/code/`：
 
 - `ListTables.java`
 - `ScanTable.java`
@@ -10,35 +16,38 @@ Java 源码已经分别保存在 `docs/lab3/code/`：
 - `TruncateTable.java`
 - `CountRows.java`
 
-## 一、编译
-
-通过 VS Code 连接 `hbase` 容器，或者执行：
+把源码放到虚拟机的实验目录。可以使用 [VS Code 远程登录](../other/vscodessh.md) 直接在虚拟机中编辑，也可以手动复制：
 
 ```bash
-docker exec -it hbase bash
+mkdir -p ~/lab3/code
+# 将 docs/lab3/code/ 下的 *.java 复制到 ~/lab3/code/
 ```
 
-在容器中编译：
+## 二、编译
+
+进入代码目录并编译：
 
 ```bash
-cd /home/hadoop/lab3/code
+cd ~/lab3/code
 javac -cp "$(hbase classpath)" *.java
-jar -cvf lab3-hbase.jar *.class
 ```
 
-运行格式：
+`$(hbase classpath)` 会展开为 HBase 的所有依赖 jar，保证编译能通过。
+
+也可以打包成一个 JAR：
 
 ```bash
+jar -cvf lab3-hbase.jar *.class
 hbase org.apache.hadoop.util.RunJar lab3-hbase.jar 类名 参数...
 ```
 
-也可以直接运行：
+或直接运行：
 
 ```bash
 java -cp ".:$(hbase classpath)" 类名 参数...
 ```
 
-## 二、准备测试表
+## 三、准备测试表
 
 ```bash
 hbase shell <<'EOF'
@@ -49,14 +58,14 @@ exit
 EOF
 ```
 
-如果表已经存在，可先在 HBase Shell 中执行：
+如果表已经存在，可先在 HBase Shell 中删除：
 
 ```ruby
 disable 'mytable'
 drop 'mytable'
 ```
 
-## 三、列出所有表
+## 四、列出所有表
 
 ```bash
 java -cp ".:$(hbase classpath)" ListTables
@@ -68,7 +77,7 @@ Shell 等价命令：
 list
 ```
 
-## 四、扫描表记录
+## 五、扫描表记录
 
 ```bash
 java -cp ".:$(hbase classpath)" ScanTable mytable
@@ -80,7 +89,7 @@ Shell 等价命令：
 scan 'mytable'
 ```
 
-## 五、添加和删除列族
+## 六、添加和删除列族
 
 添加列族：
 
@@ -103,7 +112,7 @@ alter 'mytable', 'delete' => 'newcf'
 
 本示例使用 HBase 2.6 的 `ColumnFamilyDescriptor` API，不再使用旧版的 `HColumnDescriptor`。
 
-## 六、统计表行数
+## 七、统计表行数
 
 ```bash
 java -cp ".:$(hbase classpath)" CountRows mytable
@@ -115,7 +124,7 @@ Shell 等价命令：
 count 'mytable'
 ```
 
-## 七、清空表
+## 八、清空表
 
 ```bash
 java -cp ".:$(hbase classpath)" TruncateTable mytable
@@ -129,10 +138,9 @@ Shell 等价命令：
 truncate_preserve 'mytable'
 ```
 
-## 八、清理编译产物
+## 九、清理编译产物
 
 ```bash
-rm -f /home/hadoop/lab3/code/*.class /home/hadoop/lab3/code/lab3-hbase.jar
+cd ~/lab3/code
+rm -f *.class lab3-hbase.jar
 ```
-
-由于 `docs/lab3/code/` 已挂载到容器，删除操作会同步到宿主机。这里只删除编译产物，不要删除源码文件。

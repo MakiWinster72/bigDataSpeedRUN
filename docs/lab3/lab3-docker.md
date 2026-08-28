@@ -1,5 +1,8 @@
 # 使用 VS Code 和 Docker 完成实验三
 
+> [!note]
+> 本页是给会 Docker 的同学提供的快捷方式。课程主体教学不依赖 Docker，请优先按 [安装 HBase](./hbaseInstall.md) 在虚拟机中手动安装。
+
 本实验使用 Hadoop HDFS、ZooKeeper 和 HBase，并通过 VS Code Dev Containers 进入 HBase 容器编写与运行 Java 程序。
 
 ## 前置条件
