@@ -16,13 +16,13 @@
 vim UploadFileHDFS.java
 ```
 
-1. 使用 `javac` 并显式加入 Hadoop 依赖
+2. 使用 `javac` 并显式加入 Hadoop 依赖
 
 ```bash
 javac -cp $(hadoop classpath) *.java
 ```
 
-1. 打包为 JAR 文件
+3. 打包为 JAR 文件
 
 ```bash
 jar -cvf 程序名.jar 类名.class
@@ -30,7 +30,7 @@ jar -cvf 程序名.jar 类名.class
 
 > 也可以不打包，直接运行：`java -cp ".:$(hadoop classpath)" 类名 参数1 参数2...`。Linux/macOS 的 classpath 分隔符是 `:`；Windows 是 `;`。
 
-1. 运行示例
+4. 运行示例
 
 ```bash
 hadoop jar 程序名.jar 类名 参数1 参数2...
